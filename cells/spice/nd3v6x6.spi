@@ -1,0 +1,12 @@
+* nd3v6x6: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Wed Feb 28 17:04:05 CET 2007
+.subckt nd3v6x6 a b c vdd vss z
+*SPICE circuit <nd3v6x6> from XCircuit v3.4 rev 26
+
+m1 z c vdd vdd p w=64.8u l=1.6u ad='64.8u*4u+7.68p' as='64.8u*4u+7.68p' pd='64.8u*2+11.2u' ps='64.8u*2+11.2u'
+m2 z a vdd vdd p w=64.8u l=1.6u ad='64.8u*4u+7.68p' as='64.8u*4u+7.68p' pd='64.8u*2+11.2u' ps='64.8u*2+11.2u'
+m3 n1 a vss vss n w=64u l=1.6u ad='64u*4u+7.68p' as='64u*4u+7.68p' pd='64u*2+11.2u' ps='64u*2+11.2u'
+m4 n2 b n1 vss n w=64u l=1.6u ad='64u*4u+7.68p' as='64u*4u+7.68p' pd='64u*2+11.2u' ps='64u*2+11.2u'
+m5 z c n2 vss n w=64u l=1.6u ad='64u*4u+7.68p' as='64u*4u+7.68p' pd='64u*2+11.2u' ps='64u*2+11.2u'
+m6 z b vdd vdd p w=64.8u l=1.6u ad='64.8u*4u+7.68p' as='64.8u*4u+7.68p' pd='64.8u*2+11.2u' ps='64.8u*2+11.2u'
+.ends

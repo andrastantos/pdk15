@@ -1,0 +1,14 @@
+* nd2abv0x3: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Mon Aug 16 14:10:58 CEST 2004
+.subckt nd2abv0x3 a b vdd vss z 
+*SPICE circuit <nd2abv0x3> from XCircuit v3.10
+
+m1 bn b vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m2 an a vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m3 bn b vdd vdd p w=20.8u l=1.6u ad='20.8u*4u+7.68p' as='20.8u*4u+7.68p' pd='20.8u*2+11.2u' ps='20.8u*2+11.2u'
+m4 an a vdd vdd p w=20.8u l=1.6u ad='20.8u*4u+7.68p' as='20.8u*4u+7.68p' pd='20.8u*2+11.2u' ps='20.8u*2+11.2u'
+m5 n1 an vss vss n w=28.8u l=1.6u ad='28.8u*4u+7.68p' as='28.8u*4u+7.68p' pd='28.8u*2+11.2u' ps='28.8u*2+11.2u'
+m6 z an vdd vdd p w=35.2u l=1.6u ad='35.2u*4u+7.68p' as='35.2u*4u+7.68p' pd='35.2u*2+11.2u' ps='35.2u*2+11.2u'
+m7 z bn n1 vss n w=28.8u l=1.6u ad='28.8u*4u+7.68p' as='28.8u*4u+7.68p' pd='28.8u*2+11.2u' ps='28.8u*2+11.2u'
+m8 z bn vdd vdd p w=35.2u l=1.6u ad='35.2u*4u+7.68p' as='35.2u*4u+7.68p' pd='35.2u*2+11.2u' ps='35.2u*2+11.2u'
+.ends

@@ -1,0 +1,16 @@
+* xor2v2x1: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Thu Apr 12 12:14:03 CEST 2007
+.subckt xor2v2x1 a b vdd vss z
+*SPICE circuit <xor2v2x1> from XCircuit v3.4 rev 26
+
+m1 bn b vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m2 z bn n1 vss n w=15.2u l=1.6u ad='15.2u*4u+7.68p' as='15.2u*4u+7.68p' pd='15.2u*2+11.2u' ps='15.2u*2+11.2u'
+m3 z a bn vss n w=11.2u l=1.6u ad='11.2u*4u+7.68p' as='11.2u*4u+7.68p' pd='11.2u*2+11.2u' ps='11.2u*2+11.2u'
+m4 z bn an vdd p w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
+m5 an a vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m6 n1 an vss vss n w=15.2u l=1.6u ad='15.2u*4u+7.68p' as='15.2u*4u+7.68p' pd='15.2u*2+11.2u' ps='15.2u*2+11.2u'
+m7 an a vdd vdd p w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
+m8 bn b vdd vdd p w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
+m9 z b an vss n w=11.2u l=1.6u ad='11.2u*4u+7.68p' as='11.2u*4u+7.68p' pd='11.2u*2+11.2u' ps='11.2u*2+11.2u'
+m10 z an bn vdd p w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
+.ends

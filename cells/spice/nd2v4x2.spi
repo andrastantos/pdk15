@@ -1,0 +1,10 @@
+* nd2v4x2: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Sat Aug 27 19:34:27 CEST 2005
+.subckt nd2v4x2 a b vdd vss z 
+*SPICE circuit <nd2v4x2> from XCircuit v3.20
+
+m1 n1 a vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m2 z a vdd vdd p w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
+m3 z b n1 vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m4 z b vdd vdd p w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
+.ends

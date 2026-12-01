@@ -1,0 +1,14 @@
+* aoi211v0x1: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Tue Dec 14 08:05:45 CET 2004
+.subckt aoi211v0x1 a1 a2 b c vdd vss z 
+*SPICE circuit <aoi211v0x1> from XCircuit v3.20
+
+m1 n3 a1 vss vss n w=13.6u l=1.6u ad='13.6u*4u+7.68p' as='13.6u*4u+7.68p' pd='13.6u*2+11.2u' ps='13.6u*2+11.2u'
+m2 z b vss vss n w=8u l=1.6u ad='8u*4u+7.68p' as='8u*4u+7.68p' pd='8u*2+11.2u' ps='8u*2+11.2u'
+m3 n1 a2 vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
+m4 z c n2 vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
+m5 z a2 n3 vss n w=13.6u l=1.6u ad='13.6u*4u+7.68p' as='13.6u*4u+7.68p' pd='13.6u*2+11.2u' ps='13.6u*2+11.2u'
+m6 n1 a1 vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
+m7 z c vss vss n w=8u l=1.6u ad='8u*4u+7.68p' as='8u*4u+7.68p' pd='8u*2+11.2u' ps='8u*2+11.2u'
+m8 n2 b n1 vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
+.ends

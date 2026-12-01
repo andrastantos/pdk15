@@ -1,0 +1,8 @@
+ha2v0x2: RuntimeError: ha2v0x2: functional mismatch, co = 4.5 for {'a': False, 'b': False} (expected 0)
+or2v7x2: RuntimeError: or2v7x2: functional mismatch, z = 5.295974e-08 for {'a': False, 'b': True} (expected 4.5)
+xnr2v8x05: RuntimeError: xnr2v8x05: functional mismatch, z = 6.245492e-08 for {'a': False, 'b': False} (expected 4.5)
+xor2v1x05: RuntimeError: xor2v1x05: functional mismatch, z = 9.799067 for {'a': False, 'b': True} (expected 4.5)
+xor2v1x1: RuntimeError: xor2v1x1 b->z neg slew 0.1 load 0 edge 0: measurement failed (see /home/tantos/brew_related/pdk_15/work-ss/xor2v1x1)
+xor2v8x05: RuntimeError: xor2v8x05: functional mismatch, z = 4.5 for {'a': False, 'b': False} (expected 0)
+xor2v8x1: RuntimeError: xor2v8x1: functional mismatch, z = 4.5 for {'a': False, 'b': False} (expected 0)
+xor2v8x2: RuntimeError: xor2v8x2: functional mismatch, z = 4.5 for {'a': False, 'b': False} (expected 0)

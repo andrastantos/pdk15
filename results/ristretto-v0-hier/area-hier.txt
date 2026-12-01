@@ -1,0 +1,790 @@
+
+8. Printing statistics.
+
+=== ristretto_FSMLogic ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       94        - wires
+      127        - wire bits
+       30        - public wires
+       63        - public wire bits
+       20        - ports
+       29        - port bits
+       68 1.43E+05 cells
+        3   5529.6   aoi21v0x05
+        2   3686.4   aoi21v0x1
+        2  2211.84   iv1v0x05
+        1  3317.76   iv1v0x12
+        1  1474.56   iv1v1x4
+        1  2580.48   iv1v1x8
+        3  3317.76   iv1v3x1
+        1  2580.48   iv1v3x6
+        1  3317.76   iv1v5x12
+        1   1843.2   nd2av0x1
+        5   7372.8   nd2v0x05
+        2  2949.12   nd2v0x1
+        4  5898.24   nd2v0x2
+        1  4423.68   nd2v0x8
+        2  2949.12   nd2v3x05
+        1  2211.84   nd2v3x1
+        2  4423.68   nd2v3x2
+        1  2949.12   nd2v3x3
+        1  1474.56   nd2v4x1
+        1  1474.56   nd2v5x05
+        2  2949.12   nd2v5x1
+        1  1474.56   nd2v5x2
+        1  2211.84   nd3abv0x05
+        3  7741.44   nd3av0x05
+        5     9216   nd3v0x05
+        6  11059.2   nd3v0x1
+        1  2949.12   nd3v0x2
+        1  3317.76   nd3v0x3
+        2  4423.68   nr2av1x05
+        1  2211.84   nr2v0x2
+        1  2949.12   nr2v0x3
+        1  5898.24   nr2v0x6
+        1  1474.56   nr2v1x1
+        3  8847.36   nr2v1x3
+        1  5898.24   nr2v1x6
+        1  2211.84   oai211v0x05
+        1   1843.2   oai21v0x1
+
+   Chip area for module '\ristretto_FSMLogic': 142663.680000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== ristretto_FSMLogic_2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       26        - wires
+       31        - wire bits
+       11        - public wires
+       16        - public wire bits
+        9        - ports
+       12        - port bits
+       17 3.91E+04 cells
+        1  1474.56   iv1v0x4
+        1  1105.92   iv1v3x1
+        1  1474.56   iv1v3x3
+        1   1843.2   iv1v5x6
+        1  2211.84   nd2av0x2
+        2  2949.12   nd2v0x2
+        1  4423.68   nd2v0x8
+        1  1474.56   nd2v3x05
+        1  2211.84   nd2v3x2
+        1  2949.12   nd2v3x3
+        1  3317.76   nd2v4x4
+        1  1474.56   nd2v5x1
+        1  2580.48   nd2v6x3
+        1  5160.96   nd3v5x4
+        2  4423.68   nr2v0x2
+
+   Chip area for module '\ristretto_FSMLogic_2': 39075.840000
+     of which used for sequential elements: 0.000000 (0.00%)
+
+=== ristretto_FSM ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       35        - wires
+       56        - wire bits
+       25        - public wires
+       43        - public wire bits
+       23        - ports
+       35        - port bits
+       17  4.9E+04 cells
+        4 2.65E+04   dfnt1v0x2
+        1  3317.76   iv1v0x12
+        6  8847.36   nd2v0x1
+        3  4423.68   nd2v0x2
+        1  1474.56   nd2v3x05
+        2  4423.68   nd2v3x1
+        1        - submodules
+        1        -   ristretto_FSMLogic
+
+   Chip area for module '\ristretto_FSM': 49029.120000
+     of which used for sequential elements: 26542.080000 (54.14%)
+
+=== ristretto_FSM_2 ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       20        - wires
+       27        - wire bits
+       14        - public wires
+       20        - public wire bits
+       12        - ports
+       16        - port bits
+        9 2.65E+04 cells
+        2 1.33E+04   dfnt1v0x2
+        1  3317.76   iv1v0x12
+        1  1474.56   nd2v0x1
+        3  4423.68   nd2v0x2
+        1  1474.56   nd2v5x1
+        1  2580.48   nd2v5x3
+        1        - submodules
+        1        -   ristretto_FSMLogic_2
+
+   Chip area for module '\ristretto_FSM_2': 26542.080000
+     of which used for sequential elements: 13271.040000 (50.00%)
+
+=== ristretto_BusIf ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      910        - wires
+     1258        - wire bits
+       95        - public wires
+      442        - public wire bits
+       35        - ports
+      246        - port bits
+     1021 2.62E+06 cells
+       29  53452.8   an2v4x1
+       18 3.98E+04   aoi211v0x05
+      102 1.88E+05   aoi21v0x05
+        3  7741.44   aoi31v0x05
+        1   1843.2   bf1v0x3
+        5     9216   bf1v0x4
+        1  2949.12   bf1v0x6
+       22 3.24E+04   bf1v1x2
+        2   3686.4   bf1v2x4
+        4  5898.24   bf1v5x2
+        1  2580.48   bf1v5x4
+      171 1.13E+06   dfnt1v0x2
+      129 1.43E+05   iv1v0x05
+        1  1105.92   iv1v0x1
+        2  2949.12   iv1v0x4
+        3   5529.6   iv1v0x6
+        9  9953.28   iv1v1x05
+        1  1105.92   iv1v1x1
+        1  1105.92   iv1v1x2
+        1  1474.56   iv1v1x4
+        8  8847.36   iv1v3x1
+        3  4423.68   iv1v3x3
+        1  2580.48   iv1v3x6
+        1  2949.12   mxi2v2x1
+        1  5160.96   mxi2v2x2
+       35 1.03E+05   mxn2v0x05
+        5  14745.6   mxn2v0x1
+        7  12902.4   nd2av0x05
+        4   7372.8   nd2av0x1
+        4  8847.36   nd2av0x2
+      134 1.98E+05   nd2v0x05
+       20  29491.2   nd2v0x1
+       11 1.62E+04   nd2v0x2
+        2  5160.96   nd2v0x4
+        2  6635.52   nd2v0x6
+        7 1.03E+04   nd2v3x05
+        1  2211.84   nd2v3x1
+        4  8847.36   nd2v3x2
+        2  5898.24   nd2v3x3
+        1  4055.04   nd2v3x4
+        2  2949.12   nd2v4x1
+        1  2580.48   nd2v4x2
+        2  2949.12   nd2v5x05
+        6  8847.36   nd2v5x1
+        4  5898.24   nd2v5x2
+        1  2580.48   nd2v6x3
+        5  11059.2   nd3abv0x05
+       24  44236.8   nd3v0x05
+        8  14745.6   nd3v0x1
+        1  2949.12   nd3v0x2
+        1  3317.76   nd3v0x3
+        1  4055.04   nd3v0x4
+        1  2580.48   nd4v0x05
+        1  2580.48   nr2av0x2
+        1  1474.56   nr2v0x05
+        2  2949.12   nr2v0x1
+        1  2211.84   nr2v0x2
+       43 6.34E+04   nr2v1x05
+       10  14745.6   nr2v1x1
+        2  5160.96   nr2v1x2
+        2 1.18E+04   nr2v1x6
+        2  4423.68   nr3abv0x05
+        2   3686.4   nr3v0x05
+       23 5.09E+04   oai211v0x05
+        1  2949.12   oai21a2v0x05
+       87  1.6E+05   oai21v0x05
+        4   7372.8   oai21v0x1
+        2  5898.24   oai21v0x2
+        1  4055.04   oai21v0x3
+        2  5160.96   oai22v0x05
+        1  2580.48   oai22v0x1
+        6 1.55E+04   oai31v0x05
+        1  3317.76   oai31v0x1
+        2  5160.96   oan21bv0x05
+        1  2949.12   oan21v0x05
+        1   1843.2   or2v4x1
+        2  6635.52   xnai21v2x05
+        4 1.18E+04   xnr2v0x05
+        1  2949.12   xor2v0x1
+        1        - submodules
+        1        -   ristretto_FSM
+
+   Chip area for module '\ristretto_BusIf': 2616238.080000
+     of which used for sequential elements: 1134673.920000 (43.37%)
+
+=== ristretto_Fetch ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1348        - wires
+     1726        - wire bits
+       55        - public wires
+      433        - public wire bits
+       24        - ports
+      199        - port bits
+     1549 3.79E+06 cells
+        1   1843.2   an2v0x1
+        3   5529.6   an2v2x2
+        2   3686.4   an2v4x1
+        1   1843.2   an2v4x2
+        6 1.33E+04   aoi211v0x05
+      227 4.18E+05   aoi21v0x05
+        6  11059.2   aoi21v0x1
+        2  5160.96   aoi22v0x05
+        1   1843.2   bf1v0x4
+       81 1.19E+05   bf1v1x2
+        1  1474.56   bf1v2x1
+        1   1843.2   bf1v2x4
+        2  2949.12   bf1v4x1
+        1  1474.56   bf1v6x2
+        1  3317.76   cgi2bv0x05
+        1  3317.76   cgi2bv0x1
+        1  3317.76   cgi2cv0x05
+        2  5160.96   cgi2v0x05
+        1  2949.12   cgi2v0x1
+      186 1.23E+06   dfnt1v0x2
+      162 1.79E+05   iv1v0x05
+        2  2211.84   iv1v0x1
+        3  7741.44   iv1v0x8
+        2  2211.84   iv1v1x05
+        4  4423.68   iv1v1x1
+        6  6635.52   iv1v1x2
+        1  1474.56   iv1v1x4
+        3  7741.44   iv1v1x8
+       13 1.44E+04   iv1v3x1
+        1  1474.56   iv1v3x3
+        2  2211.84   iv1v4x1
+        1  1474.56   iv1v4x2
+        1  2949.12   iv1v4x8
+        2  2211.84   iv1v5x1
+        1   1843.2   iv1v5x6
+        3  7741.44   iv1v5x8
+        3  3317.76   iv1v6x2
+        2  2211.84   iv1v8x1
+       19  4.9E+04   mxi2v0x1
+        1   1843.2   nd2av0x05
+        4   7372.8   nd2av0x1
+        1  2211.84   nd2av0x2
+       64 9.44E+04   nd2v0x05
+        4  5898.24   nd2v0x1
+        9 1.33E+04   nd2v0x2
+        7 1.81E+04   nd2v0x4
+        5   7372.8   nd2v3x05
+        1  2211.84   nd2v3x1
+       29 6.41E+04   nd2v3x2
+        4 1.18E+04   nd2v3x3
+        1  4055.04   nd2v3x4
+        3  4423.68   nd2v4x1
+        1  2580.48   nd2v4x3
+        5   7372.8   nd2v5x05
+        2  2949.12   nd2v5x1
+        6  8847.36   nd2v5x2
+        1  3317.76   nd2v5x6
+        1  2580.48   nd2v6x3
+        1  2211.84   nd3abv0x05
+        2  5160.96   nd3av0x05
+        5     9216   nd3v0x05
+        9  16588.8   nd3v0x1
+        1  3317.76   nd3v5x3
+        1  2580.48   nd4v0x05
+        1  2580.48   nd4v0x1
+        2  2949.12   nr2v0x05
+        3  4423.68   nr2v0x1
+        3  6635.52   nr2v0x2
+      121 1.78E+05   nr2v1x05
+       10  14745.6   nr2v1x1
+        7 1.81E+04   nr2v1x2
+        2  5898.24   nr2v1x3
+        4  8847.36   nr3abv0x05
+        6  11059.2   nr3v0x05
+        4   7372.8   nr3v1x05
+       18 4.64E+04   nr4v1x05
+       56 1.24E+05   oai211v0x05
+        1  2580.48   oai211v0x1
+      128 2.36E+05   oai21v0x05
+       64 1.18E+05   oai21v0x1
+        1  2949.12   oai21v0x2
+        1  4055.04   oai21v0x3
+      115 2.97E+05   oai22v0x05
+        1  2580.48   oai22v0x1
+        4 1.03E+04   oan21bv0x05
+        1   1843.2   or2v4x1
+        1  2580.48   or3v4x05
+        1   3686.4   xaon21v0x05
+        5  16588.8   xnai21v2x05
+       43 1.27E+05   xnr2v0x05
+        2  6635.52   xnr2v0x1
+        4 1.92E+04   xnr2v0x2
+        3 1.88E+04   xnr2v0x3
+        1  5898.24   xnr3v1x1
+        4 1.33E+04   xooi21v0x05
+        1  2949.12   xor2v0x05
+        3  8847.36   xor2v0x1
+        2  11059.2   xor3v1x05
+
+   Chip area for module '\ristretto_Fetch': 3788881.920000
+     of which used for sequential elements: 1234206.720000 (32.57%)
+
+=== ristretto_RegFile ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     3740        - wires
+     4307        - wire bits
+       24        - public wires
+      591        - public wire bits
+        9        - ports
+      111        - port bits
+     4260 9.43E+06 cells
+        2   3686.4   an2v0x05
+        1   1843.2   an2v0x2
+        1   1843.2   an2v2x2
+      416 7.67E+05   aoi21v0x05
+        2  9584.64   bf1v0x12
+       33 4.87E+04   bf1v0x2
+       77 1.42E+05   bf1v0x4
+       10  29491.2   bf1v0x6
+        7 2.32E+04   bf1v0x8
+      124 1.83E+05   bf1v1x2
+        1  1474.56   bf1v2x1
+        7  12902.4   bf1v2x3
+        8  14745.6   bf1v2x4
+        1  3317.76   bf1v2x8
+        1  1474.56   bf1v4x1
+       24 3.54E+04   bf1v5x2
+       14 3.61E+04   bf1v5x4
+       22 3.24E+04   bf1v6x2
+      480 3.19E+06   dfnt1v0x2
+      534 5.91E+05   iv1v0x05
+       24 2.65E+04   iv1v0x1
+        1   1843.2   iv1v0x6
+       36 3.98E+04   iv1v1x05
+       20  22118.4   iv1v1x1
+        2  2211.84   iv1v1x2
+        9 1.33E+04   iv1v1x4
+       23 2.54E+04   iv1v3x1
+        3  3317.76   iv1v5x1
+        4  4423.68   iv1v8x1
+       64 1.65E+05   mxi2v0x1
+      273 4.03E+05   nd2v0x05
+      165 2.43E+05   nd2v0x1
+       34 5.01E+04   nd2v0x2
+        7 1.81E+04   nd2v0x4
+       98 1.45E+05   nd2v3x05
+        1  2211.84   nd2v3x1
+        2  4423.68   nd2v3x2
+       17 2.51E+04   nd2v4x1
+       21  3.1E+04   nd2v5x05
+       34 5.01E+04   nd2v5x1
+        1  1474.56   nd2v5x2
+        2  5160.96   nd2v5x4
+      909 1.68E+06   nd3v0x05
+       54  99532.8   nd3v0x1
+        1  2949.12   nd3v0x2
+        1  2211.84   nr2av0x1
+        2  5160.96   nr2av0x2
+       63 1.39E+05   nr2av1x05
+        2  4423.68   nr2v0x2
+      130 1.92E+05   nr2v1x05
+       62 9.14E+04   nr2v1x1
+        5  12902.4   nr2v1x2
+        4 1.18E+04   nr2v1x3
+        1   3686.4   nr2v1x4
+        1  5898.24   nr2v1x6
+        2  4423.68   nr3abv0x05
+        1  4055.04   nr3v0x2
+      414 7.63E+05   oai21v0x05
+        2   3686.4   oai21v0x1
+
+   Chip area for module '\ristretto_RegFile': 9427230.720000
+     of which used for sequential elements: 3185049.600000 (33.79%)
+
+=== ristretto_Execute ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     5484        - wires
+     6931        - wire bits
+      111        - public wires
+     1552        - public wire bits
+       40        - ports
+      419        - port bits
+     5869 1.24E+07 cells
+        2   3686.4   an2v0x05
+        1   1843.2   an2v0x1
+        1   1843.2   an2v0x2
+        1  2580.48   an2v0x4
+        4   7372.8   an2v2x2
+       12  22118.4   an2v4x1
+        1   1843.2   an2v4x2
+        1  2949.12   an4v0x2
+        3  8847.36   an4v4x1
+       63 1.39E+05   aoi211v0x05
+      399 7.35E+05   aoi21v0x05
+        8  14745.6   aoi21v0x1
+        2  6635.52   aoi21v0x2
+      111 2.86E+05   aoi22v0x05
+        3  7741.44   aoi22v0x1
+       61 1.57E+05   aoi31v0x05
+        2  5160.96   aoi31v0x1
+        1  4792.32   bf1v0x12
+        2  2949.12   bf1v0x2
+        5     9216   bf1v0x4
+        1  2949.12   bf1v0x6
+        4 1.33E+04   bf1v0x8
+      211 3.11E+05   bf1v1x2
+        1  1474.56   bf1v2x1
+       15  22118.4   bf1v2x2
+        1   1843.2   bf1v2x4
+        1  2949.12   bf1v2x6
+       59  8.7E+04   bf1v4x1
+        1  2580.48   bf1v5x4
+       52 7.67E+04   bf1v6x2
+        2  8110.08   cgi2abv0x05
+        1  5898.24   cgi2bv0x2
+        7 1.81E+04   cgi2v0x05
+        1  2949.12   cgi2v0x1
+      323 2.14E+06   dfnt1v0x2
+      471 5.21E+05   iv1v0x05
+       10  11059.2   iv1v0x1
+        1  3317.76   iv1v0x12
+        1  1474.56   iv1v0x4
+        2   3686.4   iv1v0x6
+       27 2.99E+04   iv1v1x05
+       13 1.44E+04   iv1v1x1
+       16 1.77E+04   iv1v1x2
+        4  5898.24   iv1v1x4
+        1  2580.48   iv1v1x8
+       46 5.09E+04   iv1v3x1
+        3  4423.68   iv1v3x3
+        3  3317.76   iv1v4x1
+        1  1474.56   iv1v4x2
+       16 1.77E+04   iv1v5x1
+        3  3317.76   iv1v5x2
+       20  22118.4   iv1v8x1
+      115 2.97E+05   mxi2v0x05
+       63 1.63E+05   mxi2v0x1
+        2  5898.24   mxi2v2x1
+       61  1.8E+05   mxn2v0x05
+        2  8847.36   mxn2v2x1
+       47  86630.4   nd2av0x05
+        6  11059.2   nd2av0x1
+        3  6635.52   nd2av0x2
+     1008 1.49E+06   nd2v0x05
+       21  3.1E+04   nd2v0x1
+       49 7.23E+04   nd2v0x2
+        5  12902.4   nd2v0x4
+        1  3317.76   nd2v0x6
+      185 2.73E+05   nd2v3x05
+       31 6.86E+04   nd2v3x1
+       79 1.75E+05   nd2v3x2
+        2  5898.24   nd2v3x3
+        2  8110.08   nd2v3x4
+        8 1.18E+04   nd2v4x1
+        1  2580.48   nd2v4x2
+       16 2.36E+04   nd2v5x05
+       17 2.51E+04   nd2v5x1
+        9 1.33E+04   nd2v5x2
+        1  2580.48   nd2v5x3
+        2  5160.96   nd2v5x4
+        3  9953.28   nd2v5x6
+       39 8.63E+04   nd3abv0x05
+        2  5160.96   nd3av0x05
+      168  3.1E+05   nd3v0x05
+       57 1.05E+05   nd3v0x1
+        4 1.18E+04   nd3v0x2
+        3  9953.28   nd3v0x3
+        1  3317.76   nd3v5x3
+       19  4.9E+04   nd4v0x05
+        4 1.03E+04   nd4v0x1
+        1  2211.84   nr2av1x05
+        6  8847.36   nr2v0x05
+        3  4423.68   nr2v0x1
+        4  8847.36   nr2v0x2
+      259 3.82E+05   nr2v1x05
+       42 6.19E+04   nr2v1x1
+        5  12902.4   nr2v1x2
+        1  2949.12   nr2v1x3
+        1   3686.4   nr2v1x4
+       20  44236.8   nr3abv0x05
+       39  71884.8   nr3v0x05
+        2   3686.4   nr3v1x05
+       13 3.35E+04   nr4v1x05
+      465 1.03E+06   oai211v0x05
+        4 1.03E+04   oai211v0x1
+       13 3.83E+04   oai21a2v0x05
+        1  2949.12   oai21a2v0x1
+      458 8.44E+05   oai21v0x05
+       44  81100.8   oai21v0x1
+        2  5898.24   oai21v0x2
+      104 2.68E+05   oai22v0x05
+        1  2580.48   oai22v0x1
+       16 4.13E+04   oai31v0x05
+       18 4.64E+04   oan21bv0x05
+        1  2949.12   oan21v0x05
+        1   1843.2   or2v0x2
+        6  11059.2   or2v4x1
+        1  2949.12   or4v3x2
+        6 1.77E+04   or4v4x05
+       32 1.18E+05   xaoi21v0x05
+        2   7372.8   xaon21v0x05
+       35 1.16E+05   xnai21v2x05
+      184 5.43E+05   xnr2v0x05
+        2  6635.52   xnr2v0x1
+        1  4792.32   xnr2v0x2
+       11 3.65E+04   xooi21v0x05
+       11  40550.4   xoon21v0x05
+        7 2.06E+04   xor2v0x05
+        3  8847.36   xor2v0x1
+        1  3317.76   xor2v1x1
+        1  3317.76   xor2v5x1
+        5    27648   xor3v1x05
+        2        - submodules
+        1        -   ristretto_FSM_2
+        1        -   ristretto_RegFile
+
+   Chip area for module '\ristretto_Execute': 12399943.680000
+     of which used for sequential elements: 2143272.960000 (17.28%)
+
+=== BrewV1Top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+       68        - wires
+      538        - wire bits
+       65        - public wires
+      535        - public wire bits
+       18        - ports
+       48        - port bits
+        5 1.77E+04 cells
+        2 1.33E+04   dfnt1v0x2
+        1  1474.56   iv1v1x4
+        2  2949.12   nr2v1x1
+        3        - submodules
+        1        -   ristretto_BusIf
+        1        -   ristretto_Execute
+        1        -   ristretto_Fetch
+
+   Chip area for module '\BrewV1Top': 17694.720000
+     of which used for sequential elements: 13271.040000 (75.00%)
+
+=== design hierarchy ===
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+    12815 2.85E+07 BrewV1Top
+     1021 2.62E+06 ristretto_BusIf
+       17  4.9E+04   ristretto_FSM
+       68 1.43E+05     ristretto_FSMLogic
+     5869 1.24E+07 ristretto_Execute
+        9 2.65E+04   ristretto_FSM_2
+       17 3.91E+04     ristretto_FSMLogic_2
+     4260 9.43E+06   ristretto_RegFile
+     1549 3.79E+06 ristretto_Fetch
+
+        +----------Count including submodules.
+        |        +-Area including submodules.
+        |        | 
+    11725        - wires
+    15001        - wire bits
+      430        - public wires
+     3695        - public wire bits
+      190        - ports
+     1115        - port bits
+        -        - memories
+        -        - memory bits
+        -        - processes
+    12815 2.85E+07 cells
+        4   7372.8   an2v0x05
+        2   3686.4   an2v0x1
+        2   3686.4   an2v0x2
+        1  2580.48   an2v0x4
+        8  14745.6   an2v2x2
+       43  79257.6   an2v4x1
+        2   3686.4   an2v4x2
+        1  2949.12   an4v0x2
+        3  8847.36   an4v4x1
+       87 1.92E+05   aoi211v0x05
+     1147 2.11E+06   aoi21v0x05
+       16  29491.2   aoi21v0x1
+        2  6635.52   aoi21v0x2
+      113 2.92E+05   aoi22v0x05
+        3  7741.44   aoi22v0x1
+       64 1.65E+05   aoi31v0x05
+        2  5160.96   aoi31v0x1
+        3 1.44E+04   bf1v0x12
+       35  51609.6   bf1v0x2
+        1   1843.2   bf1v0x3
+       88 1.62E+05   bf1v0x4
+       12 3.54E+04   bf1v0x6
+       11 3.65E+04   bf1v0x8
+      438 6.46E+05   bf1v1x2
+        3  4423.68   bf1v2x1
+       15  22118.4   bf1v2x2
+        7  12902.4   bf1v2x3
+       12  22118.4   bf1v2x4
+        1  2949.12   bf1v2x6
+        1  3317.76   bf1v2x8
+       62 9.14E+04   bf1v4x1
+       28 4.13E+04   bf1v5x2
+       16 4.13E+04   bf1v5x4
+       75   110592   bf1v6x2
+        2  8110.08   cgi2abv0x05
+        1  3317.76   cgi2bv0x05
+        1  3317.76   cgi2bv0x1
+        1  5898.24   cgi2bv0x2
+        1  3317.76   cgi2cv0x05
+        9 2.32E+04   cgi2v0x05
+        2  5898.24   cgi2v0x1
+     1168 7.75E+06   dfnt1v0x2
+     1298 1.44E+06   iv1v0x05
+       37 4.09E+04   iv1v0x1
+        4 1.33E+04   iv1v0x12
+        4  5898.24   iv1v0x4
+        6  11059.2   iv1v0x6
+        3  7741.44   iv1v0x8
+       74 8.18E+04   iv1v1x05
+       38  4.2E+04   iv1v1x1
+       25    27648   iv1v1x2
+       17 2.51E+04   iv1v1x4
+        5  12902.4   iv1v1x8
+       94 1.04E+05   iv1v3x1
+        8 1.18E+04   iv1v3x3
+        2  5160.96   iv1v3x6
+        5   5529.6   iv1v4x1
+        2  2949.12   iv1v4x2
+        1  2949.12   iv1v4x8
+       21 2.32E+04   iv1v5x1
+        1  3317.76   iv1v5x12
+        3  3317.76   iv1v5x2
+        2   3686.4   iv1v5x6
+        3  7741.44   iv1v5x8
+        3  3317.76   iv1v6x2
+       26 2.88E+04   iv1v8x1
+      115 2.97E+05   mxi2v0x05
+      146 3.77E+05   mxi2v0x1
+        3  8847.36   mxi2v2x1
+        1  5160.96   mxi2v2x2
+       96 2.83E+05   mxn2v0x05
+        5  14745.6   mxn2v0x1
+        2  8847.36   mxn2v2x1
+       55   101376   nd2av0x05
+       15    27648   nd2av0x1
+        9 1.99E+04   nd2av0x2
+     1484 2.19E+06   nd2v0x05
+      219 3.23E+05   nd2v0x1
+      115  1.7E+05   nd2v0x2
+       21 5.42E+04   nd2v0x4
+        3  9953.28   nd2v0x6
+        2  8847.36   nd2v0x8
+      299 4.41E+05   nd2v3x05
+       37 8.18E+04   nd2v3x1
+      117 2.59E+05   nd2v3x2
+       10  29491.2   nd2v3x3
+        4 1.62E+04   nd2v3x4
+       31 4.57E+04   nd2v4x1
+        2  5160.96   nd2v4x2
+        1  2580.48   nd2v4x3
+        1  3317.76   nd2v4x4
+       45  66355.2   nd2v5x05
+       63 9.29E+04   nd2v5x1
+       21  3.1E+04   nd2v5x2
+        2  5160.96   nd2v5x3
+        4 1.03E+04   nd2v5x4
+        4 1.33E+04   nd2v5x6
+        3  7741.44   nd2v6x3
+       46 1.02E+05   nd3abv0x05
+        7 1.81E+04   nd3av0x05
+     1111 2.05E+06   nd3v0x05
+      134 2.47E+05   nd3v0x1
+        7 2.06E+04   nd3v0x2
+        5  16588.8   nd3v0x3
+        1  4055.04   nd3v0x4
+        2  6635.52   nd3v5x3
+        1  5160.96   nd3v5x4
+       21 5.42E+04   nd4v0x05
+        5  12902.4   nd4v0x1
+        1  2211.84   nr2av0x1
+        3  7741.44   nr2av0x2
+       66 1.46E+05   nr2av1x05
+        9 1.33E+04   nr2v0x05
+        8 1.18E+04   nr2v0x1
+       13 2.88E+04   nr2v0x2
+        1  2949.12   nr2v0x3
+        1  5898.24   nr2v0x6
+      553 8.15E+05   nr2v1x05
+      127 1.87E+05   nr2v1x1
+       19  4.9E+04   nr2v1x2
+       10  29491.2   nr2v1x3
+        2   7372.8   nr2v1x4
+        4 2.36E+04   nr2v1x6
+       28 6.19E+04   nr3abv0x05
+       47  86630.4   nr3v0x05
+        1  4055.04   nr3v0x2
+        6  11059.2   nr3v1x05
+       31    8E+04   nr4v1x05
+      545 1.21E+06   oai211v0x05
+        5  12902.4   oai211v0x1
+       14 4.13E+04   oai21a2v0x05
+        1  2949.12   oai21a2v0x1
+     1087    2E+06   oai21v0x05
+      115   211968   oai21v0x1
+        5  14745.6   oai21v0x2
+        2  8110.08   oai21v0x3
+      221  5.7E+05   oai22v0x05
+        3  7741.44   oai22v0x1
+       22 5.68E+04   oai31v0x05
+        1  3317.76   oai31v0x1
+       24 6.19E+04   oan21bv0x05
+        2  5898.24   oan21v0x05
+        1   1843.2   or2v0x2
+        8  14745.6   or2v4x1
+        1  2580.48   or3v4x05
+        1  2949.12   or4v3x2
+        6 1.77E+04   or4v4x05
+       32 1.18E+05   xaoi21v0x05
+        3  11059.2   xaon21v0x05
+       42 1.39E+05   xnai21v2x05
+      231 6.81E+05   xnr2v0x05
+        4 1.33E+04   xnr2v0x1
+        5  23961.6   xnr2v0x2
+        3 1.88E+04   xnr2v0x3
+        1  5898.24   xnr3v1x1
+       15  49766.4   xooi21v0x05
+       11  40550.4   xoon21v0x05
+        8 2.36E+04   xor2v0x05
+        7 2.06E+04   xor2v0x1
+        1  3317.76   xor2v1x1
+        1  3317.76   xor2v5x1
+        7  38707.2   xor3v1x05
+        3 2.85E+07 submodules
+        1 2.81E+06   ristretto_BusIf
+        1 2.19E+07   ristretto_Execute
+        1 3.79E+06   ristretto_Fetch
+
+   Chip area for top module '\BrewV1Top': 28507299.839999
+     of which used for sequential elements: 7750287.360000 (27.19%)
+

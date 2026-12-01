@@ -1,0 +1,23 @@
+* MOSIS run T6BF, vendor AMIS, technology SCN15 (1.6 um drawn gate, lambda = 0.8 um), lot average Jan 12/07
+* Source: MOSIS wafer acceptance test report, https://users.wpi.edu/~mcneill/handouts/16umparameters.pdf
+* "T6BF SPICE LEVEL3 parameters are available for classroom instructional purposes
+*  but not for actual IC design work."  Estimates only.
+* SPICE LEVEL 3
+.model n nmos (level=3
++ TOX=3.06E-8  NSUB=9.34116E15  GAMMA=0.7671649  PHI=0.9554462
++ VTO=0.6111337  DELTA=0.7532645  UO=541.3782915  ETA=6.06068E-4
++ THETA=0.070589  KP=7.399509E-5  VMAX=2.102169E5  KAPPA=0.5
++ RSH=23.7230709  NFS=6.009445E11  TPG=1  XJ=3E-7
++ LD=8.616976E-15  WD=6.516763E-7  CGDO=1.73E-10  CGSO=1.73E-10
++ CGBO=1E-10  CJ=2.872743E-4  PB=0.838875  MJ=0.5
++ CJSW=1.238328E-10  MJSW=0.05
++ )
+.model p pmos (level=3
++ TOX=3.06E-8  NSUB=1E17  GAMMA=0.4950231  PHI=0.7
++ VTO=-0.889286  DELTA=0.2719659  UO=100  ETA=9.990442E-5
++ THETA=0.1262713  KP=2.524773E-5  VMAX=1.930155E5  KAPPA=90
++ RSH=0.2004376  NFS=5.850358E11  TPG=-1  XJ=2E-7
++ LD=1.001708E-14  WD=9.821909E-7  CGDO=2.31E-10  CGSO=2.31E-10
++ CGBO=1E-10  CJ=2.993018E-4  PB=0.8  MJ=0.4481429
++ CJSW=1.609243E-10  MJSW=0.1174914
++ )

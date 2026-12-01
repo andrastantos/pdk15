@@ -1,0 +1,10 @@
+* ivt1v0x05: tri-state inverter with complementary enables (z = a' when e = 1 and en = 0, else high impedance).
+* pdk_15 custom cell, not vsclib: drawn in vsclib's style and rules (cells/magic/ivt1v0x05.mag, 4 tracks, DRC clean,
+* extraction matches this netlist), transistor sizes of mxi2v0x05; lambda = 0.8 um, diffusion area and perimeter
+* estimated like vsclib's netlists (5-lambda source/drain regions).
+.subckt ivt1v0x05 a e en vdd vss z
+m1 n1 a vdd vdd p w=12.8u l=1.6u ad='12.8u*4u+7.68p' as='12.8u*4u+7.68p' pd='12.8u*2+11.2u' ps='12.8u*2+11.2u'
+m2 z en n1 vdd p w=12.8u l=1.6u ad='12.8u*4u+7.68p' as='12.8u*4u+7.68p' pd='12.8u*2+11.2u' ps='12.8u*2+11.2u'
+m3 n2 a vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m4 z e n2 vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+.ends

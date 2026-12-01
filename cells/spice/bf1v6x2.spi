@@ -1,0 +1,10 @@
+* bf1v6x2: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Wed Apr  5 09:03:15 CEST 2006
+.subckt bf1v6x2 a vdd vss z 
+*SPICE circuit <bf1v6x2> from XCircuit v3.20
+
+m1 an a vss vss n w=6.4u l=1.6u ad='6.4u*4u+7.68p' as='6.4u*4u+7.68p' pd='6.4u*2+11.2u' ps='6.4u*2+11.2u'
+m2 an a vdd vdd p w=13.6u l=1.6u ad='13.6u*4u+7.68p' as='13.6u*4u+7.68p' pd='13.6u*2+11.2u' ps='13.6u*2+11.2u'
+m3 z an vss vss n w=11.2u l=1.6u ad='11.2u*4u+7.68p' as='11.2u*4u+7.68p' pd='11.2u*2+11.2u' ps='11.2u*2+11.2u'
+m4 z an vdd vdd p w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
+.ends

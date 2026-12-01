@@ -1,0 +1,14 @@
+* or3v0x4: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Mon Sep 12 14:09:12 CEST 2005
+.subckt or3v0x4 a b c vdd vss z 
+*SPICE circuit <or3v0x4> from XCircuit v3.20
+
+m1 z zn vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
+m2 z zn vss vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
+m3 zn a vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m4 zn b vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m5 zn c vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m6 n1 a vdd vdd p w=57.6u l=1.6u ad='57.6u*4u+7.68p' as='57.6u*4u+7.68p' pd='57.6u*2+11.2u' ps='57.6u*2+11.2u'
+m7 n2 b n1 vdd p w=57.6u l=1.6u ad='57.6u*4u+7.68p' as='57.6u*4u+7.68p' pd='57.6u*2+11.2u' ps='57.6u*2+11.2u'
+m8 zn c n2 vdd p w=57.6u l=1.6u ad='57.6u*4u+7.68p' as='57.6u*4u+7.68p' pd='57.6u*2+11.2u' ps='57.6u*2+11.2u'
+.ends

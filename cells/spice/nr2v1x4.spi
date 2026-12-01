@@ -1,0 +1,10 @@
+* nr2v1x4: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Thu Sep  1 18:58:48 CEST 2005
+.subckt nr2v1x4 a b vdd vss z 
+*SPICE circuit <nr2v1x4> from XCircuit v3.20
+
+m1 z a vss vss n w=42.4u l=1.6u ad='42.4u*4u+7.68p' as='42.4u*4u+7.68p' pd='42.4u*2+11.2u' ps='42.4u*2+11.2u'
+m2 n1 a vdd vdd p w=86.4u l=1.6u ad='86.4u*4u+7.68p' as='86.4u*4u+7.68p' pd='86.4u*2+11.2u' ps='86.4u*2+11.2u'
+m3 z b vss vss n w=42.4u l=1.6u ad='42.4u*4u+7.68p' as='42.4u*4u+7.68p' pd='42.4u*2+11.2u' ps='42.4u*2+11.2u'
+m4 z b n1 vdd p w=86.4u l=1.6u ad='86.4u*4u+7.68p' as='86.4u*4u+7.68p' pd='86.4u*2+11.2u' ps='86.4u*2+11.2u'
+.ends

@@ -1,0 +1,165 @@
+
+11. Printing statistics.
+
+=== BrewV1Top ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+    13283        - wires
+    13313        - wire bits
+     1982        - public wires
+     2012        - public wire bits
+       18        - ports
+       48        - port bits
+    12492 2.77E+07 cells
+        4   7372.8   an2v2x2
+       39  71884.8   an2v4x1
+        2  5160.96   an3v4x1
+        1  2949.12   an4v0x05
+        1  2949.12   an4v0x1
+        3  8847.36   an4v4x1
+       53 1.17E+05   aoi211v0x05
+        2  5160.96   aoi211v5x05
+      634 1.17E+06   aoi21v0x05
+       21  38707.2   aoi21v0x1
+        1  3317.76   aoi21v0x2
+       27 6.97E+04   aoi22v0x05
+       29 7.48E+04   aoi31v0x05
+        6 2.88E+04   bf1v0x12
+        6  8847.36   bf1v0x2
+       19  35020.8   bf1v0x4
+        2  5898.24   bf1v0x6
+        7 2.32E+04   bf1v0x8
+      447 6.59E+05   bf1v1x2
+        1   1843.2   bf1v2x4
+        2  5898.24   bf1v2x6
+        2  6635.52   bf1v2x8
+       77 1.14E+05   bf1v4x1
+        5   7372.8   bf1v5x2
+        2  5160.96   bf1v5x4
+      149  2.2E+05   bf1v6x2
+        1  4055.04   cgi2abv0x1
+        2  6635.52   cgi2bv0x05
+        2  6635.52   cgi2bv0x1
+        1  5898.24   cgi2bv0x2
+        3  9953.28   cgi2cv0x05
+       23 5.94E+04   cgi2v0x05
+     1168 7.75E+06   dfnt1v0x2
+     1979 2.19E+06   iv1v0x05
+       27 2.99E+04   iv1v0x1
+        4 1.33E+04   iv1v0x12
+        5   5529.6   iv1v0x2
+        4  5898.24   iv1v0x4
+        1   1843.2   iv1v0x6
+       89 9.84E+04   iv1v1x05
+       29 3.21E+04   iv1v1x1
+       24 2.65E+04   iv1v1x2
+        5   7372.8   iv1v1x4
+        1  2580.48   iv1v1x8
+        2  2211.84   iv1v2x2
+       65  71884.8   iv1v3x1
+        3  4423.68   iv1v3x3
+        2  5160.96   iv1v3x6
+       10  11059.2   iv1v4x1
+       45  49766.4   iv1v5x1
+        5   5529.6   iv1v5x2
+        1  1474.56   iv1v5x3
+        1  1474.56   iv1v5x4
+        1  1105.92   iv1v6x2
+       26 2.88E+04   iv1v8x1
+       81 2.09E+05   mxi2v0x05
+       50   129024   mxi2v0x1
+        4 1.18E+04   mxi2v2x1
+       86 2.54E+05   mxn2v0x05
+        8 2.36E+04   mxn2v0x1
+        1  2580.48   nd2abv0x2
+       80   147456   nd2av0x05
+       24  44236.8   nd2av0x1
+        6 1.33E+04   nd2av0x2
+     1528 2.25E+06   nd2v0x05
+       70 1.03E+05   nd2v0x1
+      225   331776   nd2v0x2
+       19  4.9E+04   nd2v0x4
+        3  9953.28   nd2v0x6
+        8 3.54E+04   nd2v0x8
+      189 2.79E+05   nd2v3x05
+       28 6.19E+04   nd2v3x1
+       42 9.29E+04   nd2v3x2
+       16 4.72E+04   nd2v3x3
+        8 3.24E+04   nd2v3x4
+       19  2.8E+04   nd2v4x1
+        1  2580.48   nd2v4x2
+        2  5160.96   nd2v4x3
+        1  3317.76   nd2v4x4
+       44 6.49E+04   nd2v5x05
+       33 4.87E+04   nd2v5x1
+       38  5.6E+04   nd2v5x2
+        2  5160.96   nd2v5x3
+       11 2.84E+04   nd2v5x4
+        7 1.81E+04   nd2v6x3
+       48 1.06E+05   nd3abv0x05
+        6 1.55E+04   nd3av0x05
+      640  1179648   nd3v0x05
+      111 2.05E+05   nd3v0x1
+       11 3.24E+04   nd3v0x2
+        9 2.99E+04   nd3v0x3
+        5  20275.2   nd3v0x4
+        5  16588.8   nd3v5x3
+        5  25804.8   nd3v5x4
+        1  5898.24   nd3v6x6
+       35  90316.8   nd4v0x05
+        1  2211.84   nr2av1x05
+       17 2.51E+04   nr2v0x05
+       25    36864   nr2v0x1
+        9 1.99E+04   nr2v0x2
+        2  5898.24   nr2v0x3
+        1   3686.4   nr2v0x4
+      373  5.5E+05   nr2v1x05
+       53 7.82E+04   nr2v1x1
+       14 3.61E+04   nr2v1x2
+       12 3.54E+04   nr2v1x3
+        8  29491.2   nr2v1x4
+        2 1.18E+04   nr2v1x6
+        1  7004.16   nr2v1x8
+       33  7.3E+04   nr3abv0x05
+        2  5160.96   nr3av0x05
+       62 1.14E+05   nr3v0x05
+        3  8847.36   nr3v0x1
+        1  4055.04   nr3v0x2
+       11  20275.2   nr3v1x05
+       44 1.14E+05   nr4v1x05
+     1088 2.41E+06   oai211v0x05
+        9 2.32E+04   oai211v0x1
+        2  6635.52   oai21a2bv0x05
+        2  5898.24   oai21bv0x05
+     1123 2.07E+06   oai21v0x05
+      180   331776   oai21v0x1
+       26 7.67E+04   oai21v0x2
+        2  8110.08   oai21v0x3
+      360 9.29E+05   oai22v0x05
+       12  3.1E+04   oai22v0x1
+       18 4.64E+04   oai31v0x05
+       11 2.84E+04   oan21bv0x05
+        1   1843.2   or2v0x1
+        2   3686.4   or2v0x2
+       34  62668.8   or2v4x1
+        1  2580.48   or3v3x2
+        3  8847.36   or4v3x2
+        7 2.06E+04   or4v4x05
+       37 1.36E+05   xaoi21v0x05
+        3  11059.2   xaoi21v0x1
+        3  11059.2   xaon21v0x05
+        1   3686.4   xnai21v0x05
+       57 1.89E+05   xnai21v2x05
+      162 4.78E+05   xnr2v0x05
+        4 1.33E+04   xnr2v0x1
+        2  6635.52   xnr2v6x1
+       14 4.64E+04   xooi21v0x05
+        1   3686.4   xoon21v0x05
+       56 1.65E+05   xor2v0x05
+       16  88473.6   xor3v1x05
+
+   Chip area for module '\BrewV1Top': 27650211.840000
+     of which used for sequential elements: 7750287.360000 (28.03%)
+

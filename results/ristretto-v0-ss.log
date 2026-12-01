@@ -1,0 +1,9 @@
+   Chip area for module '\BrewV1Top': 27650211.840000
+=== wire load: large
+clk period_min = 108.34 fmax = 9.23
+=== wire load: medium
+clk period_min = 99.69 fmax = 10.03
+=== wire load: none
+clk period_min = 86.47 fmax = 11.57
+=== wire load: small
+clk period_min = 94.35 fmax = 10.60

@@ -1,0 +1,47 @@
+=== wire load: none
+Startpoint: _50345_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _50289_ (rising edge-triggered flip-flop clocked by clk')
+Path Group: clk
+Path Type: max
+
+Fanout     Cap    Slew   Delay    Time   Description
+-----------------------------------------------------------------------------
+                  0.00    0.00    0.00   clock clk (rise edge)
+                          0.00    0.00   clock network delay (ideal)
+                  0.00    0.00    0.00 ^ _50345_/cp (dfnt1v0x2)
+     4    0.23    1.12    2.15    2.15 ^ _50345_/z (dfnt1v0x2)
+     4    0.19    1.23    0.78    2.93 v _40787_/z (iv1v1x05)
+     2    0.05    1.43    0.80    3.74 ^ _40798_/z (nr2v1x05)
+     3    0.12    1.26    0.84    4.57 v _40809_/z (iv1v0x05)
+     8    0.26    2.60    1.26    5.84 ^ _40842_/z (nr2v0x1)
+     5    0.16    1.86    1.19    7.02 v _40853_/z (iv1v0x05)
+     3    0.11    2.40    1.50    8.53 ^ _39227_/z (nd3v0x05)
+     1    0.03    2.29    1.29    9.81 v _40035_/z (aoi211v0x05)
+     2    0.06    1.26    0.80   10.62 ^ _40036_/z (iv1v0x05)
+     1    0.03    2.25    0.67   11.28 ^ _40044_/z (oai31v0x05)
+     2    0.05    1.12    0.63   11.91 v _40045_/z (iv1v0x05)
+     3    0.10    2.18    1.12   13.03 ^ _40058_/z (nr2v1x05)
+     1    0.03    1.18    0.53   13.55 v _39884_/z (nd2v0x05)
+     5    0.16    1.95    1.07   14.62 ^ _39885_/z (nd2v5x05)
+     3    0.11    1.36    0.87   15.49 v _39886_/z (iv1v0x05)
+    10    0.35    0.89    1.16   16.66 v _39887_/z (bf1v1x2)
+     1    0.03    1.45    0.76   17.42 ^ _39892_/z (oai21v0x05)
+     1    0.03    1.21    0.55   17.97 ^ _39893_/z (aoi21v0x05)
+                  1.21    0.00   17.97 ^ _50289_/d (dfnt1v0x2)
+                                 17.97   data arrival time
+
+                  0.00   50.00   50.00   clock clk' (rise edge)
+                          0.00   50.00   clock network delay (ideal)
+                          0.00   50.00   clock reconvergence pessimism
+                                 50.00 ^ _50289_/cp (dfnt1v0x2)
+                         -0.87   49.13   library setup time
+                                 49.13   data required time
+-----------------------------------------------------------------------------
+                                 49.13   data required time
+                                -17.97   data arrival time
+-----------------------------------------------------------------------------
+                                 31.16   slack (MET)
+
+
+wns max 0.00
+clk period_min = 50.21 fmax = 19.92

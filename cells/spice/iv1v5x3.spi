@@ -1,0 +1,8 @@
+* iv1v5x3: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Sat Aug 27 22:10:23 CEST 2005
+.subckt iv1v5x3 a vdd vss z 
+*SPICE circuit <iv1v5x3> from XCircuit v3.20
+
+m1 z a vss vss n w=12u l=1.6u ad='12u*4u+7.68p' as='12u*4u+7.68p' pd='12u*2+11.2u' ps='12u*2+11.2u'
+m2 z a vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
+.ends

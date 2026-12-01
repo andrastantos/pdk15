@@ -1,0 +1,17 @@
+* xnai21v0x05: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Fri May  4 21:00:20 CEST 2007
+.subckt xnai21v0x05 a1 a2 b vdd vss z
+*SPICE circuit <xnai21v0x05> from XCircuit v3.4 rev 26
+
+m1 z b vdd vdd p w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m2 n2 b vss vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m3 z a2n a1n vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u'
+m4 a2n a2 vss vss n w=8.8u l=1.6u ad='8.8u*4u+7.68p' as='8.8u*4u+7.68p' pd='8.8u*2+11.2u' ps='8.8u*2+11.2u'
+m5 a1n a1 n2 vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m6 z a1n n1 vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m7 n1 a2n n2 vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m8 a1n a1 vdd vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u'
+m9 a2n a2 vdd vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u'
+m10 z a2 a1n vss n w=10.4u l=1.6u ad='10.4u*4u+7.68p' as='10.4u*4u+7.68p' pd='10.4u*2+11.2u' ps='10.4u*2+11.2u'
+m11 z a1n a2n vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u'
+.ends

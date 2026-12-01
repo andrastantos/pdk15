@@ -1,0 +1,14 @@
+# Third-party downloads (vsclib/pharosc, the T6BF report, ngspice): fetch them as README.md "Layout" describes
+/dl/
+# Characterization runs (decks and logs per cell; the results are in lib/)
+/work/
+/work-ss/
+# Synthesis outputs that are large and regenerated with every run (the summaries, area.txt and sta-*.log, are kept)
+/results/**/netlist.v
+/results/**/yosys.log
+# ngspice's model parameter check output
+/b3v3_1check.log
+__pycache__/
+# Magic extraction outputs (cells/magic/chk.tcl regenerates them)
+/cells/magic/*.ext
+/cells/magic/*.spice

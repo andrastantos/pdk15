@@ -1,0 +1,12 @@
+* an2v0x8: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Mon Aug 16 14:10:56 CEST 2004
+.subckt an2v0x8 a b vdd vss z 
+*SPICE circuit <an2v0x8> from XCircuit v3.10
+
+m1 z n2 vdd vdd p w=83.2u l=1.6u ad='83.2u*4u+7.68p' as='83.2u*4u+7.68p' pd='83.2u*2+11.2u' ps='83.2u*2+11.2u'
+m2 z n2 vss vss n w=41.6u l=1.6u ad='41.6u*4u+7.68p' as='41.6u*4u+7.68p' pd='41.6u*2+11.2u' ps='41.6u*2+11.2u'
+m3 n1 a vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
+m4 n2 a vdd vdd p w=30.4u l=1.6u ad='30.4u*4u+7.68p' as='30.4u*4u+7.68p' pd='30.4u*2+11.2u' ps='30.4u*2+11.2u'
+m5 n2 b n1 vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
+m6 n2 b vdd vdd p w=30.4u l=1.6u ad='30.4u*4u+7.68p' as='30.4u*4u+7.68p' pd='30.4u*2+11.2u' ps='30.4u*2+11.2u'
+.ends

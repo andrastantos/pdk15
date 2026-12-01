@@ -1,0 +1,21 @@
+/* pdk_15 custom cells: functions, pins and arcs in the form of vsclib's synopsys/vsclib013.lib (area in tracks of
+   8 lambda); characterize.py measures the numbers, as for the vsclib cells. Netlists: cells/custom/<cell>.spi,
+   layouts: cells/magic/<cell>.mag. */
+library (pdk15_custom) {
+  cell (ivt1v0x05) {
+    area : 4 ;
+    pin (a) { direction : input ; }
+    pin (e) { direction : input ; }
+    pin (en) { direction : input ; }
+    pin (z) {
+      direction : output ;
+      function : "a'" ;
+      three_state : "e' + en" ;
+      timing () { related_pin : "a" ; timing_sense : negative_unate ; }
+      timing () { related_pin : "e" ; timing_type : three_state_enable ; timing_sense : positive_unate ; }
+      timing () { related_pin : "en" ; timing_type : three_state_enable ; timing_sense : negative_unate ; }
+      timing () { related_pin : "e" ; timing_type : three_state_disable ; timing_sense : positive_unate ; }
+      timing () { related_pin : "en" ; timing_type : three_state_disable ; timing_sense : negative_unate ; }
+    }
+  }
+}

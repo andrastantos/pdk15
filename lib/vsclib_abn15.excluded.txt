@@ -1,0 +1,6 @@
+ha2v0x2: RuntimeError: ha2v0x2: functional mismatch, co = 5.0 for {'a': False, 'b': False} (expected 0)
+or2v7x2: RuntimeError: or2v7x2: functional mismatch, z = 5.178561e-09 for {'a': False, 'b': True} (expected 5)
+xnr2v8x05: RuntimeError: xnr2v8x05: functional mismatch, z = 2.026278e-08 for {'a': False, 'b': False} (expected 5)
+xor2v8x05: RuntimeError: xor2v8x05: functional mismatch, z = 5.0 for {'a': False, 'b': False} (expected 0)
+xor2v8x1: RuntimeError: xor2v8x1: functional mismatch, z = 5.0 for {'a': False, 'b': False} (expected 0)
+xor2v8x2: RuntimeError: xor2v8x2: functional mismatch, z = 5.0 for {'a': False, 'b': False} (expected 0)

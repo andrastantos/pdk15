@@ -1,0 +1,12 @@
+* oai21v0x3: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Sun Apr  9 08:49:34 CEST 2006
+.subckt oai21v0x3 a1 a2 b vdd vss z 
+*SPICE circuit <oai21v0x3> from XCircuit v3.20
+
+m1 n2 a1 vdd vdd p w=60u l=1.6u ad='60u*4u+7.68p' as='60u*4u+7.68p' pd='60u*2+11.2u' ps='60u*2+11.2u'
+m2 z b vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
+m3 n1 a2 vss vss n w=27.2u l=1.6u ad='27.2u*4u+7.68p' as='27.2u*4u+7.68p' pd='27.2u*2+11.2u' ps='27.2u*2+11.2u'
+m4 n1 a1 vss vss n w=27.2u l=1.6u ad='27.2u*4u+7.68p' as='27.2u*4u+7.68p' pd='27.2u*2+11.2u' ps='27.2u*2+11.2u'
+m5 z b n1 vss n w=27.2u l=1.6u ad='27.2u*4u+7.68p' as='27.2u*4u+7.68p' pd='27.2u*2+11.2u' ps='27.2u*2+11.2u'
+m6 z a2 n2 vdd p w=60u l=1.6u ad='60u*4u+7.68p' as='60u*4u+7.68p' pd='60u*2+11.2u' ps='60u*2+11.2u'
+.ends

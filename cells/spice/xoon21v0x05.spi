@@ -1,0 +1,17 @@
+* xoon21v0x05: vsclib (pharosc 8.5, LGPL 2.1) scaled to lambda = 0.8 um
+* Tue Dec 14 18:00:49 CET 2004
+.subckt xoon21v0x05 a1 a2 b vdd vss z 
+*SPICE circuit <xoon21v0x05> from XCircuit v3.20
+
+m1 an a1 vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m2 an a2 vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m3 n1 a1 vdd vdd p w=18.4u l=1.6u ad='18.4u*4u+7.68p' as='18.4u*4u+7.68p' pd='18.4u*2+11.2u' ps='18.4u*2+11.2u'
+m4 an a2 n1 vdd p w=18.4u l=1.6u ad='18.4u*4u+7.68p' as='18.4u*4u+7.68p' pd='18.4u*2+11.2u' ps='18.4u*2+11.2u'
+m5 z bn an vdd p w=18.4u l=1.6u ad='18.4u*4u+7.68p' as='18.4u*4u+7.68p' pd='18.4u*2+11.2u' ps='18.4u*2+11.2u'
+m6 bn b vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m7 n2 an vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m8 z bn n2 vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m9 bn b vdd vdd p w=12.8u l=1.6u ad='12.8u*4u+7.68p' as='12.8u*4u+7.68p' pd='12.8u*2+11.2u' ps='12.8u*2+11.2u'
+m10 z b an vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
+m11 z an bn vdd p w=12.8u l=1.6u ad='12.8u*4u+7.68p' as='12.8u*4u+7.68p' pd='12.8u*2+11.2u' ps='12.8u*2+11.2u'
+.ends
