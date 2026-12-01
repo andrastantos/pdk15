@@ -21,7 +21,7 @@ explicitly not for design work (see below).
 | `work/` | characterization runs: `work/<cell>/` (decks, logs, `result.json`), `work/characterize.log`, `work/check/` (model checks) |
 | `results/` | synthesis of Espresso (`espresso/`) and Bica v2 (`bica-v2/`): `area.txt`, `netlist.v`, `sta-<wire load>.log` |
 
-Git: this directory is a repository (since 2026-12-01). `dl/` (third-party downloads), `work*/` (characterization
+Git: this directory is a repository (since 2026-12-01); `BUILDING.md` gives the tools, downloads and build steps. `dl/` (third-party downloads), `work*/` (characterization
 runs) and synthesis netlists and Yosys logs are not tracked (`.gitignore`); restore `dl/` from the URLs above before
 rerunning `make_models.py`, `make_netlists.py` or `characterize.py`.
 
