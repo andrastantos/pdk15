@@ -114,6 +114,8 @@ def main():
                     o.append('      function : "%s" ;\n' % func.strip())
                 if pd.get("three_state"):
                     o.append('      three_state : "%s" ;\n' % pd["three_state"].strip())
+                if r["pins"][p].get("capacitance") is not None:
+                    o.append('      capacitance : %s ;\n' % fmt(r["pins"][p]["capacitance"]))    # a tri-state output's drains
                 o.append('      max_capacitance : %s ;\n' % fmt(r["loads"][-1]))
                 # merge duplicate arcs (vsclib has two conditional groups per pin for non-unate cells): worst case
                 merged = {}

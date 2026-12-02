@@ -118,7 +118,13 @@ def load_template():
                        "pins": pins, "ff": ffs, "latch": latches, "ports": have[name]}
     return cells
 
+# Table scale of cells whose name understates the loads they see: the tri-state inverter drives a bus with the
+# drains of its other drivers on it (24.5 fF each: 0.37 pF on a 16-source bus before any wire)
+DRIVE_OVERRIDE = {"ivt1v0x05": 1.0}
+
 def drive(name):
+    if name in DRIVE_OVERRIDE:
+        return DRIVE_OVERRIDE[name]
     m = re.search(r"v\dx(\d+)$", name)
     d = m.group(1)
     return 0.5 if d == "05" else float(d)
@@ -443,13 +449,17 @@ def characterize_tristate(cell, info, workdir, res):
     - three_state_enable (e rising / en falling): from the enable edge to z, which starts at the opposite value (a
       bus keeps its last value while undriven: the load capacitance holds it): cell_rise / cell_fall for z going
       to 1 / 0, with output transitions;
-    - three_state_disable (e falling / en rising): z held by the cell against a pull resistor (R_PULL) to the other
-      rail; from the enable edge until z has crossed 20% of VDD from its rail towards the other one: cell_rise / cell_fall for a z that
-      was 0 / 1 (Liberty's convention for 0 -> Z and 1 -> Z). The resistor is the bus's other drivers taking over
-      in the extreme; the delay says when this cell stops driving, and grows with the load as R_PULL x C does.
-    Input capacitances of e and en from the charge over one transition of each alone."""
+    - three_state_disable (e falling / en rising): z held by the cell against a pull resistor (R_PULL, 10 kohm) to the
+      other rail; from the enable edge until z has left the level the cell held by 10% of VDD: cell_rise / cell_fall
+      for a z that was 0 / 1 (Liberty's convention for 0 -> Z and 1 -> Z). This is when the cell lets go (the usual
+      definition): STA times the disable arc like any other arc into the bus, so a measure dominated by the pull
+      resistor's RC (as an earlier 100 kohm, 20% version was: 13.6 ns into a register-file bus) would wrongly become
+      the bus's arrival time; the newly enabled driver's enable arc is what sets the bus's value.
+    Input capacitances of e and en from the charge over one transition of each alone; the output's capacitance while
+    disabled (written as the output pin's capacitance, so STA counts every other driver's drain on a bus net). The
+    tables span drive 1's loads (DRIVE_OVERRIDE), as a bus is a heavy load."""
     out = [p for p, d in info["pins"].items() if d["direction"] == "output"][0]
-    R_PULL = 100.0                                                  # kohm: z stays within ~0.1 V of its rail
+    R_PULL = 10.0                                                   # kohm
     # DC check: inverting while enabled, high impedance (a 100 kohm pull to VDD/2 sets z) while disabled
     deck = header(cell)
     combos = [(a, en_on) for a in (0, 1) for en_on in (0, 1)]
@@ -505,19 +515,30 @@ def characterize_tristate(cell, info, workdir, res):
                 row[key].append(r["%s_%d" % (m, k)] * 1e9)
         for key in en_tabs:
             en_tabs[key].append(row[key])
-        # disable: z driven to 0 (a = 1) against a pull-up, then to 1 (a = 0) against a pull-down
+        # disable: z driven to 0 (a = 1) against a pull-up, then to 1 (a = 0) against a pull-down (R_PULL); the
+        # delay ends when z has left the level the cell held by 10% of VDD (that level read in a first run)
         row = {key: [] for key in dis_tabs}
-        for key, a_val, pull, cross, dirn in (("cell_rise", VDD, "vdd", 0.2 * VDD, "RISE"), ("cell_fall", 0.0, "0", 0.8 * VDD, "FALL")):
+        for key, a_val, pull, dirn in (("cell_rise", VDD, "vdd", "RISE"), ("cell_fall", 0.0, "0", "FALL")):
             t1 = 1.0 + W
-            deck = header(cell)
-            deck += "ve e 0 %s\nven en 0 %s\nva a 0 %g\n" % (ramp_pwl([t1], VDD, slew), ramp_pwl([t1], 0.0, slew), a_val)
-            for k, cl in enumerate(loads):
-                deck += instance(cell, info["ports"], k, lambda p: ("%s_%d" % (p, k)) if p == out else p)
-                deck += "c%d %s_%d 0 %gp\nrp%d %s_%d %s %gk\n" % (k, out, k, cl, k, out, k, pull, R_PULL)
-                deck += ".meas tran d_%d TRIG v(e) VAL=%g TD=%gn FALL=1 TARG v(%s_%d) VAL=%g TD=%gn %s=1\n" % (
-                    k, VDD / 2, t1 - 1, out, k, cross, t1, dirn)
-            deck += ".tran %gn %gn\n.end\n" % (min(T / 20, 0.05), t1 + T + 2 * R_PULL * max(loads) + 50)
-            r = run_deck(deck, workdir, "disable_%s_%d" % (key, si))
+            def disable_deck(meas):
+                deck = header(cell)
+                deck += "ve e 0 %s\nven en 0 %s\nva a 0 %g\n" % (ramp_pwl([t1], VDD, slew), ramp_pwl([t1], 0.0, slew), a_val)
+                for k, cl in enumerate(loads):
+                    deck += instance(cell, info["ports"], k, lambda p: ("%s_%d" % (p, k)) if p == out else p)
+                    deck += "c%d %s_%d 0 %gp\nrp%d %s_%d %s %gk\n" % (k, out, k, cl, k, out, k, pull, R_PULL)
+                deck += "\n".join(meas) + "\n"
+                deck += ".tran %gn %gn\n.end\n" % (min(T / 20, 0.05), t1 + T + 10 * R_PULL * max(loads) + 20)
+                return deck
+            r0 = run_deck(disable_deck([".meas tran v_%d FIND v(%s_%d) AT=%gn" % (k, out, k, t1 - 1) for k in range(len(loads))]),
+                          workdir, "disable0_%s_%d" % (key, si))
+            meas = []
+            for k in range(len(loads)):
+                if "v_%d" % k not in r0:
+                    raise RuntimeError("%s disable level slew %g load %d failed (see %s)" % (cell, slew, k, workdir))
+                cross = r0["v_%d" % k] + (0.1 if dirn == "RISE" else -0.1) * VDD
+                meas.append(".meas tran d_%d TRIG v(e) VAL=%g TD=%gn FALL=1 TARG v(%s_%d) VAL=%g TD=%gn %s=1" % (
+                    k, VDD / 2, t1 - 1, out, k, cross, t1, dirn))
+            r = run_deck(disable_deck(meas), workdir, "disable_%s_%d" % (key, si))
             for k in range(len(loads)):
                 if "d_%d" % k not in r:
                     raise RuntimeError("%s disable slew %g load %d failed (see %s)" % (cell, slew, k, workdir))
@@ -528,7 +549,18 @@ def characterize_tristate(cell, info, workdir, res):
     for pin, sense in (("e", "positive_unate"), ("en", "negative_unate")):
         arcs.append({"related_pin": pin, "timing_type": "three_state_enable", "timing_sense": sense, "tables": en_tabs})
         arcs.append({"related_pin": pin, "timing_type": "three_state_disable", "timing_sense": sense, "tables": dis_tabs})
-    res["pins"][out] = {"arcs": arcs, "three_state": info["pins"][out]["three_state"]}
+    # output capacitance while disabled (the drains on the bus): charge drawn by a ramp on z, both values of a
+    zcap = 0.0
+    for a_val in (0.0, VDD):
+        deck = header(cell)
+        deck += "va a 0 %g\nve e 0 0\nven en 0 %g\n" % (a_val, VDD)
+        deck += "vz %s 0 %s\n" % (out, ramp_pwl([1.0, 60.0], 0.0, SLEWS[MID]))
+        deck += instance(cell, info["ports"], 0, lambda p: p)
+        deck += ".meas tran q0 INTEG i(vz) FROM=1n TO=60n\n.meas tran q1 INTEG i(vz) FROM=60n TO=120n\n"
+        deck += ".tran 0.05n 120n\n.end\n"
+        r = run_deck(deck, workdir, "zcap_%d" % (a_val > 0))
+        zcap = max(zcap, abs(r["q0"]) / VDD * 1e12, abs(r["q1"]) / VDD * 1e12)
+    res["pins"][out] = {"arcs": arcs, "three_state": info["pins"][out]["three_state"], "capacitance": zcap}
     res["pins"]["a"] = {"capacitance": a_cap}
     # each enable with the data input that lets its transistor's channel form (a = 1 for the n side's e, a = 0 for
     # the p side's en): the larger value, as a bus select sees it with either data

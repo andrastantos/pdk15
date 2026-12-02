@@ -9,8 +9,9 @@
 # latch-enables.txt (scripts/check_latch_enables.py).
 # EXTRA_SDC: a file of further constraints (multicycle paths, ...), added after create_clock. With latches, OpenSTA's
 # report_clock_min_period ignores the paths through them: read the slack (report_wns, report_checks) at PERIOD_NS.
-# ABC_TARGET_NS is ABC's delay target (default: the period); a target below what is reachable makes ABC optimize
-# for delay as far as it can. OUTDIR gets yosys.log, area.txt, netlist.v, sta-<wire load>.log.
+# ABC_TARGET_NS is passed to abc as -D (default: the period), but it has no effect: Yosys hands -D to ABC only
+# through a {D} in the script, and the script below has none (checked 2026-12-01: 25, 30 and 40 ns give the same
+# netlist; with `map {D}` the netlists didn't change either, as ABC's own delay estimates already meet the target). OUTDIR gets yosys.log, area.txt, netlist.v, sta-<wire load>.log.
 set -e
 export PATH=/opt/asic_tools/oss-cad-suite/bin:/opt/asic_tools/opensta/bin:$PATH
 K=$(cd "$(dirname "$0")/.." && pwd)

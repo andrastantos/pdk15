@@ -70,13 +70,17 @@ rerunning `make_models.py`, `make_netlists.py` or `characterize.py`.
   planted violation confirmed), extraction gives the netlist's four transistors; no well or substrate taps (as in
   several vsclib cells: a row needs taps elsewhere). Characterized by `characterize_tristate` (`a` -> `z` while
   enabled; enable arcs from `e`/`en` switching together, the output starting at the opposite value as a bus holds
-  it; disable arcs against a 100 kΩ pull to the other rail, to 20% of VDD; disable arcs get zero output
-  transitions). Typical, input slew 1.2 ns, 50 fF: `a` -> `z` 0.92 / 0.83 ns (rise / fall), enable 0.72 / 0.60 ns,
-  disable 1.7 / 2.1 ns; slow 1.28 / 1.08, enable 0.97 / 0.49, disable 1.6 / 2.0. Inputs `a` 32.7 fF, `e` 8.5 fF
-  (measured with `a` = 1, so its channel forms), `en` 22.0 fF. A 15-driver bus (one enabled, 86 fF of wire, an
-  `iv1v0x1` receiver), data to receiver output 3.8 / 3.5 ns typical, 5.1 / 4.9 ns slow; select to receiver output
-  3.7 ns typical, 4.2 ns slow. Yosys (slang) accepts several cells driving one net (a "multiple conflicting
-  drivers" warning) and OpenSTA times through both arc kinds.
+  it; disable arcs against a 10 kΩ pull to the other rail, until z has left its driven level by 10% of VDD, i.e. when
+  the cell lets go: zero output transitions. A first version measured the pull's RC to 20% through 100 kΩ, which
+  STA then timed as the bus's arrival, 13.6 ns into a register-file bus). Tables span drive 1's loads (to 0.8 pF,
+  `DRIVE_OVERRIDE`), and the output pin has a capacitance, 24.5 fF (25.0 slow): the drains a disabled cell puts on
+  the bus, which STA then counts for every other driver on the net. Typical, input slew 1.2 ns, 50 fF: `a` -> `z`
+  0.92 / 0.83 ns (rise / fall), enable 0.72 / 0.60 ns; into 0.8 pF, enable 5.0 / 4.6 ns typical, 7.0 / 5.9 slow;
+  disable 0-1.6 ns. Inputs `a` 32.7 fF, `e` 8.5 fF (measured with `a` = 1, so its channel forms), `en` 22.0 fF. A
+  15-driver bus (one enabled, 86 fF of wire, an `iv1v0x1` receiver), data to receiver output 3.8 / 3.5 ns typical,
+  5.1 / 4.9 ns slow; select to receiver output 3.7 ns typical, 4.2 ns slow. Yosys (slang) accepts several cells
+  driving one net (a "multiple conflicting drivers" warning) and OpenSTA times through both arc kinds. Used by
+  Ristretto's register file and fetch window (anachron `rtl/ristretto/rtl/cells.py`, `TriBus`).
 - 5 V, 27 °C; delays 50%–50%; transitions 10%–90% (declared in the file); 7 input transitions
   (0.1–10 ns) × 7 loads (5 fF–0.8 pF times the drive strength from the cell name). Non-unate arcs: both
   sensitizations, the slower kept; duplicate conditional arcs merged (worst case).
