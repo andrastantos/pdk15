@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""check_latch_enables.py NETLIST.v LIB [CLOCK]: check that every latch's enable is glitch-free by construction.
+"""check_latch_enables.py NETLIST.v LIB [CLOCK[,CLOCK...]]: check that every latch's enable is glitch-free by construction.
 
 For each latch cell (a Liberty cell with a latch group) in the flat gate-level netlist, its enable must be held at the
 closed level (0) by the clock for one clock level: traced back gate by gate, each gate must have an input that is
@@ -7,6 +7,8 @@ itself held by the clock (the clock through buffers and inverters is the base ca
 output constant over all combinations of its other inputs (checked with the cells' Liberty functions). A gate with a
 held controlling input can't glitch whatever its other inputs do, so the enable can't open in that phase, whatever
 the decode does. The latch can then be open only in the other phase.
+CLOCK (default clk) may name several clock nets, comma-separated (a design with several clocks, e.g. gated ones:
+each latch's enable must be held closed by one of them).
 Prints one line per distinct enable structure and the violations; exit status 1 if any."""
 import re, sys, os, itertools, collections
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -14,7 +16,7 @@ import liberty
 import characterize as ch          # for parse_function
 
 netlist, libpath = sys.argv[1:3]
-clock = sys.argv[3] if len(sys.argv) > 3 else "clk"
+clocks = set((sys.argv[3] if len(sys.argv) > 3 else "clk").split(","))
 
 lib = liberty.parse(open(libpath).read())
 cells = {}
@@ -70,7 +72,7 @@ def chain(net):
     net = canon(net)
     if net in clock_chain:
         return clock_chain[net]
-    if net == clock:
+    if net in clocks:
         clock_chain[net] = True
         return True
     d = driver.get(net)
@@ -90,7 +92,7 @@ def cone_has_clock(net, depth=0):
     net = canon(net)
     if net in cone_memo:
         return cone_memo[net]
-    if net == clock:
+    if net in clocks:
         return True
     d = driver.get(net)
     if not d or cells[d[0]]["latch_enable"] or depth > 200 or not re.search(r"Y|X|Z|z|y", "".join(cells[d[0]]["outputs"])):

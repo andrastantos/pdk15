@@ -111,7 +111,9 @@ latches, OpenSTA's minimum-period report ignores the paths through them: read th
 hold with propagated clocks (`sta-hold-none.log`, `sta-hold-large.log`: the clock's own path delays count, which the
 ideal-clock runs don't), and for designs with latches `latch-enables.txt` from `scripts/check_latch_enables.py`
 (every latch enable traced back gate by gate must be held closed by the clock in one phase, each gate having an input
-pinned by the clock at its controlling value; it rejects an XOR-gated and an ungated enable in a negative test). The design sources are the
+pinned by the clock at its controlling value; it rejects an XOR-gated and an ungated enable in a negative test; its
+third argument names the clock net, or several comma-separated for a design with gated clocks, run that way by
+Ristretto's own `synth15.sh`). The design sources are the
 cleaned `design.sv` files of `../scratch-asic/` (`espresso/`, `bica-v2-8x16/`).
 
 Results (2026-11-28, 100 ns clock, ABC target 30 ns, about 4 minutes per core):
