@@ -7,6 +7,9 @@
 # Library cells may be instantiated directly in the design (read as black boxes), selected by the macro PDK15.
 # Also writes sta-hold-<wire load>.log (hold with propagated clocks) and, for designs with latches,
 # latch-enables.txt (scripts/check_latch_enables.py).
+# CTS=1: buffer the clock nets (scripts/clock_tree.py: every net driving more than CTS_FANOUT, default 16, clock pins,
+# and the nets or INSTANCE/PIN outputs listed in CTS_NETS, comma-separated) after synthesis; netlist.v is then the
+# netlist with the trees (netlist-pre-cts.v without), area.txt counts the buffers, and cts.txt lists the trees.
 # EXTRA_SDC: a file of further constraints (multicycle paths, ...), added after create_clock. With latches, OpenSTA's
 # report_clock_min_period ignores the paths through them: read the slack (report_wns, report_checks) at PERIOD_NS.
 # ABC_TARGET_NS is passed to abc as -D (default: the period), but it has no effect: Yosys hands -D to ABC only
@@ -34,6 +37,12 @@ yosys -q -m slang -l yosys.log -p "
   tee -o area.txt stat -liberty $LIB
   write_verilog -noattr -noexpr -nohex -nodec netlist.v
 "
+if [ -n "$CTS" ]; then
+  mv netlist.v netlist-pre-cts.v
+  python3 $K/scripts/clock_tree.py netlist-pre-cts.v $LIB netlist.v --fanout ${CTS_FANOUT:-16} --nets "$CTS_NETS" > cts.txt
+  tail -1 cts.txt | sed 's/^/clock trees: /'
+  yosys -q -p "read_liberty -lib $LIB; read_verilog netlist.v; hierarchy -top $TOP; tee -o area.txt stat -liberty $LIB" > /dev/null
+fi
 for wl in none small medium large; do
   cat > sta-$wl.tcl <<TCL
 read_liberty $LIB

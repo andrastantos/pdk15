@@ -113,7 +113,15 @@ ideal-clock runs don't), and for designs with latches `latch-enables.txt` from `
 (every latch enable traced back gate by gate must be held closed by the clock in one phase, each gate having an input
 pinned by the clock at its controlling value; it rejects an XOR-gated and an ungated enable in a negative test; its
 third argument names the clock net, or several comma-separated for a design with gated clocks, run that way by
-Ristretto's own `synth15.sh`). The design sources are the
+Ristretto's own `synth15.sh`). `CTS=1` adds clock trees after synthesis (`scripts/clock_tree.py`, since 2026-12-04;
+Yosys builds none, and a gate driving hundreds of clock pins has tens of ns of delay into them): every net driving
+more than `CTS_FANOUT` (default 16) clock pins (flip-flop clocks, latch enables, from the Liberty file) and the nets
+named in `CTS_NETS` (a net, or `INSTANCE/PIN`: a clock that drives only gates) get a balanced buffer tree, at most
+`CTS_FANOUT` loads per buffer, every sink the same number of buffers from the root (no structural skew under a
+wire-load model); each buffer is the smallest `bf1v0x*` whose maximum load is four times its load under the large wire
+load; sinks are grouped by the name of the net each drives (the design's hierarchy, standing in for placement).
+`netlist.v` then has the trees (`netlist-pre-cts.v` without), `area.txt` counts the buffers, `cts.txt` lists the
+trees. Time such a netlist with propagated clocks. The design sources are the
 cleaned `design.sv` files of `../scratch-asic/` (`espresso/`, `bica-v2-8x16/`).
 
 Results (2026-11-28, 100 ns clock, ABC target 30 ns, about 4 minutes per core):
