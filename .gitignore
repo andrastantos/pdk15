@@ -2,7 +2,7 @@
 /dl/
 # Characterization runs (decks and logs per cell; the results are in lib/)
 /work/
-/work-ss/
+/work-*/
 # Synthesis outputs that are large and regenerated with every run (the summaries, area.txt and sta-*.log, are kept)
 /results/**/netlist.v
 /results/**/yosys.log

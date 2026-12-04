@@ -156,6 +156,18 @@ ends at a falling-edge flip-flop (DDR half-cycle capture). Caveats: schematic ce
 cells), assumed wire loads, one flip-flop size without reset, no placement or routing (with 2 metals the core will
 be much larger than the cell area, perhaps 2×), typical corner only.
 
+## Pad delays (`scripts/pad_delays.py`)
+
+The library has no pad cells. `scripts/pad_delays.py [--fn UM] [--config worst|light] [--corner tt|ss]` estimates the
+pad and board delays of a DRAM interface by simulating plausible pads with the same models: an output pad (four
+tapered inverters, final stage n FN / p 2·FN µm, default 400, a 24 mA-class driver; 2 pF of pad and ESD, 8 nH of
+package, 10 nH of board trace) into the DRAM inputs' load, and an input pad (ESD, a receiver). Delays are to the
+DRAM pin crossing its TTL thresholds (0.8 / 2.4 V), earliest and latest, per signal group; it flags ringing (a
+second threshold crossing). Loads for two banks of 16 × 1-bit or of 4 × 4-bit 256-kbit DRAMs. Output: per corner a
+line of Tcl assignments for Ristretto's `scripts/ristretto_io.sdc` (`scripts/dram_margins.sh` there runs both).
+Worst configuration, 400 µm, slow corner: CAS (143 pF) falling 8.7-13.8 ns, address (180 pF) 6.5-16.5 ns, write data
+(34 pF) 4.0-6.0 ns, input 1.4 ns; a 100 µm driver doesn't reach 2.4 V on the address within half a cycle.
+
 ## Place and route: not yet (assessed 2026-11-29, deferred)
 
 The kit has timing (Liberty) but no physical views. What exists and what is missing:
