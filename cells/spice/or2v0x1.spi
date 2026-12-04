@@ -3,10 +3,10 @@
 .subckt or2v0x1 a b vdd vss z 
 *SPICE circuit <or2v0x1> from XCircuit v3.20
 
-m1 z zn vdd vdd p w=14.4u l=1.6u ad='14.4u*4u+7.68p' as='14.4u*4u+7.68p' pd='14.4u*2+11.2u' ps='14.4u*2+11.2u'
-m2 z zn vss vss n w=7.2u l=1.6u ad='7.2u*4u+7.68p' as='7.2u*4u+7.68p' pd='7.2u*2+11.2u' ps='7.2u*2+11.2u'
-m3 zn a vss vss n w=4.8u l=1.6u ad='4.8u*4u+7.68p' as='4.8u*4u+7.68p' pd='4.8u*2+11.2u' ps='4.8u*2+11.2u'
-m4 n1 a vdd vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u'
-m5 zn b vss vss n w=4.8u l=1.6u ad='4.8u*4u+7.68p' as='4.8u*4u+7.68p' pd='4.8u*2+11.2u' ps='4.8u*2+11.2u'
-m6 zn b n1 vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u'
+m1 z zn vdd vdd p w=14.4u l=1.6u ad='14.4u*4u+7.68p' as='14.4u*4u+7.68p' pd='14.4u*2+11.2u' ps='14.4u*2+11.2u' nrd=0.1111 nrs=0.1111
+m2 z zn vss vss n w=7.2u l=1.6u ad='7.2u*4u+7.68p' as='7.2u*4u+7.68p' pd='7.2u*2+11.2u' ps='7.2u*2+11.2u' nrd=0.2222 nrs=0.2222
+m3 zn a vss vss n w=4.8u l=1.6u ad='4.8u*4u+7.68p' as='4.8u*4u+7.68p' pd='4.8u*2+11.2u' ps='4.8u*2+11.2u' nrd=0.3333 nrs=0.3333
+m4 n1 a vdd vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u' nrd=0.09524 nrs=0.09524
+m5 zn b vss vss n w=4.8u l=1.6u ad='4.8u*4u+7.68p' as='4.8u*4u+7.68p' pd='4.8u*2+11.2u' ps='4.8u*2+11.2u' nrd=0.3333 nrs=0.3333
+m6 zn b n1 vdd p w=16.8u l=1.6u ad='16.8u*4u+7.68p' as='16.8u*4u+7.68p' pd='16.8u*2+11.2u' ps='16.8u*2+11.2u' nrd=0.09524 nrs=0.09524
 .ends

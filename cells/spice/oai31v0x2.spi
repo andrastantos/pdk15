@@ -3,12 +3,12 @@
 .subckt oai31v0x2 a1 a2 a3 b vdd vss z 
 *SPICE circuit <oai31v0x2> from XCircuit v3.20
 
-m1 n3 a3 vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
-m2 n3 a2 vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
-m3 n1 a1 vdd vdd p w=89.6u l=1.6u ad='89.6u*4u+7.68p' as='89.6u*4u+7.68p' pd='89.6u*2+11.2u' ps='89.6u*2+11.2u'
-m4 z a3 n2 vdd p w=89.6u l=1.6u ad='89.6u*4u+7.68p' as='89.6u*4u+7.68p' pd='89.6u*2+11.2u' ps='89.6u*2+11.2u'
-m5 n2 a2 n1 vdd p w=89.6u l=1.6u ad='89.6u*4u+7.68p' as='89.6u*4u+7.68p' pd='89.6u*2+11.2u' ps='89.6u*2+11.2u'
-m6 z b n3 vss n w=28.8u l=1.6u ad='28.8u*4u+7.68p' as='28.8u*4u+7.68p' pd='28.8u*2+11.2u' ps='28.8u*2+11.2u'
-m7 n3 a1 vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u'
-m8 z b vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
+m1 n3 a3 vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u' nrd=0.0625 nrs=0.0625
+m2 n3 a2 vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u' nrd=0.0625 nrs=0.0625
+m3 n1 a1 vdd vdd p w=89.6u l=1.6u ad='89.6u*4u+7.68p' as='89.6u*4u+7.68p' pd='89.6u*2+11.2u' ps='89.6u*2+11.2u' nrd=0.01786 nrs=0.01786
+m4 z a3 n2 vdd p w=89.6u l=1.6u ad='89.6u*4u+7.68p' as='89.6u*4u+7.68p' pd='89.6u*2+11.2u' ps='89.6u*2+11.2u' nrd=0.01786 nrs=0.01786
+m5 n2 a2 n1 vdd p w=89.6u l=1.6u ad='89.6u*4u+7.68p' as='89.6u*4u+7.68p' pd='89.6u*2+11.2u' ps='89.6u*2+11.2u' nrd=0.01786 nrs=0.01786
+m6 z b n3 vss n w=28.8u l=1.6u ad='28.8u*4u+7.68p' as='28.8u*4u+7.68p' pd='28.8u*2+11.2u' ps='28.8u*2+11.2u' nrd=0.05556 nrs=0.05556
+m7 n3 a1 vss vss n w=25.6u l=1.6u ad='25.6u*4u+7.68p' as='25.6u*4u+7.68p' pd='25.6u*2+11.2u' ps='25.6u*2+11.2u' nrd=0.0625 nrs=0.0625
+m8 z b vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u' nrd=0.05 nrs=0.05
 .ends

@@ -3,12 +3,12 @@
 .subckt aoi22v0x2 a1 a2 b1 b2 vdd vss z 
 *SPICE circuit <aoi22v0x2> from XCircuit v3.10
 
-m1 n1 b1 vss vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u'
-m2 z b1 n3 vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
-m3 n3 a1 vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
-m4 n3 a2 vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
-m5 n2 a1 vss vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u'
-m6 z b2 n1 vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u'
-m7 z a2 n2 vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u'
-m8 z b2 n3 vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
+m1 n1 b1 vss vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u' nrd=0.08 nrs=0.08
+m2 z b1 n3 vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u' nrd=0.03571 nrs=0.03571
+m3 n3 a1 vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u' nrd=0.03571 nrs=0.03571
+m4 n3 a2 vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u' nrd=0.03571 nrs=0.03571
+m5 n2 a1 vss vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u' nrd=0.08 nrs=0.08
+m6 z b2 n1 vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u' nrd=0.08 nrs=0.08
+m7 z a2 n2 vss n w=20u l=1.6u ad='20u*4u+7.68p' as='20u*4u+7.68p' pd='20u*2+11.2u' ps='20u*2+11.2u' nrd=0.08 nrs=0.08
+m8 z b2 n3 vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u' nrd=0.03571 nrs=0.03571
 .ends

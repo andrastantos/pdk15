@@ -3,8 +3,8 @@
 .subckt nr2v1x05 a b vdd vss z 
 *SPICE circuit <nr2v1x05> from XCircuit v3.20
 
-m1 z a vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
-m2 n1 a vdd vdd p w=12u l=1.6u ad='12u*4u+7.68p' as='12u*4u+7.68p' pd='12u*2+11.2u' ps='12u*2+11.2u'
-m3 z b vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u'
-m4 z b n1 vdd p w=12u l=1.6u ad='12u*4u+7.68p' as='12u*4u+7.68p' pd='12u*2+11.2u' ps='12u*2+11.2u'
+m1 z a vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u' nrd=0.2857 nrs=0.2857
+m2 n1 a vdd vdd p w=12u l=1.6u ad='12u*4u+7.68p' as='12u*4u+7.68p' pd='12u*2+11.2u' ps='12u*2+11.2u' nrd=0.1333 nrs=0.1333
+m3 z b vss vss n w=5.6u l=1.6u ad='5.6u*4u+7.68p' as='5.6u*4u+7.68p' pd='5.6u*2+11.2u' ps='5.6u*2+11.2u' nrd=0.2857 nrs=0.2857
+m4 z b n1 vdd p w=12u l=1.6u ad='12u*4u+7.68p' as='12u*4u+7.68p' pd='12u*2+11.2u' ps='12u*2+11.2u' nrd=0.1333 nrs=0.1333
 .ends

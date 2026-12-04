@@ -1,9 +1,13 @@
-   Chip area for module '\BrewV1Top': 56139816.959999
+hold (propagated clocks): worst slack min 4.59
+hold (propagated clocks): worst slack min 4.29
+   Chip area for module '\BrewV1Top': 56660336.639999
 === wire load: large
-clk period_min = 88.17 fmax = 11.34
-=== wire load: medium
-clk period_min = 81.14 fmax = 12.32
 === wire load: none
-clk period_min = 71.74 fmax = 13.94
+=== wire load: large
+clk period_min = 79.12 fmax = 12.64
+=== wire load: medium
+clk period_min = 73.81 fmax = 13.55
+=== wire load: none
+clk period_min = 64.96 fmax = 15.39
 === wire load: small
-clk period_min = 77.11 fmax = 12.97
+clk period_min = 70.29 fmax = 14.23

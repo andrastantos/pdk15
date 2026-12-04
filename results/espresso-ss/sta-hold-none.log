@@ -1,0 +1,30 @@
+=== wire load: none
+Startpoint: _40583_ (rising edge-triggered flip-flop clocked by clk)
+Endpoint: _40583_ (rising edge-triggered flip-flop clocked by clk)
+Path Group: clk
+Path Type: min
+
+  Delay    Time   Description
+---------------------------------------------------------
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00 ^ _40583_/cp (dfnt1v0x2)
+   2.71    2.71 ^ _40583_/z (dfnt1v0x2)
+   0.63    3.34 v _24204_/z (nr2v1x05)
+   0.00    3.34 v _40583_/d (dfnt1v0x2)
+           3.34   data arrival time
+
+   0.00    0.00   clock clk (rise edge)
+   0.00    0.00   clock network delay (propagated)
+   0.00    0.00   clock reconvergence pessimism
+           0.00 ^ _40583_/cp (dfnt1v0x2)
+  -0.95   -0.95   library hold time
+          -0.95   data required time
+---------------------------------------------------------
+          -0.95   data required time
+          -3.34   data arrival time
+---------------------------------------------------------
+           4.29   slack (MET)
+
+
+worst slack min 4.29

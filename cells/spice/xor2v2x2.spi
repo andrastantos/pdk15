@@ -3,14 +3,14 @@
 .subckt xor2v2x2 a b vdd vss z
 *SPICE circuit <xor2v2x2> from XCircuit v3.4 rev 26
 
-m1 bn b vss vss n w=8u l=1.6u ad='8u*4u+7.68p' as='8u*4u+7.68p' pd='8u*2+11.2u' ps='8u*2+11.2u'
-m2 z bn n1 vss n w=20.8u l=1.6u ad='20.8u*4u+7.68p' as='20.8u*4u+7.68p' pd='20.8u*2+11.2u' ps='20.8u*2+11.2u'
-m3 z a bn vss n w=16u l=1.6u ad='16u*4u+7.68p' as='16u*4u+7.68p' pd='16u*2+11.2u' ps='16u*2+11.2u'
-m4 z bn an vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
-m5 an a vss vss n w=8u l=1.6u ad='8u*4u+7.68p' as='8u*4u+7.68p' pd='8u*2+11.2u' ps='8u*2+11.2u'
-m6 n1 an vss vss n w=20.8u l=1.6u ad='20.8u*4u+7.68p' as='20.8u*4u+7.68p' pd='20.8u*2+11.2u' ps='20.8u*2+11.2u'
-m7 an a vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
-m8 bn b vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
-m9 z b an vss n w=16u l=1.6u ad='16u*4u+7.68p' as='16u*4u+7.68p' pd='16u*2+11.2u' ps='16u*2+11.2u'
-m10 z an bn vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u'
+m1 bn b vss vss n w=8u l=1.6u ad='8u*4u+7.68p' as='8u*4u+7.68p' pd='8u*2+11.2u' ps='8u*2+11.2u' nrd=0.2 nrs=0.2
+m2 z bn n1 vss n w=20.8u l=1.6u ad='20.8u*4u+7.68p' as='20.8u*4u+7.68p' pd='20.8u*2+11.2u' ps='20.8u*2+11.2u' nrd=0.07692 nrs=0.07692
+m3 z a bn vss n w=16u l=1.6u ad='16u*4u+7.68p' as='16u*4u+7.68p' pd='16u*2+11.2u' ps='16u*2+11.2u' nrd=0.1 nrs=0.1
+m4 z bn an vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u' nrd=0.05 nrs=0.05
+m5 an a vss vss n w=8u l=1.6u ad='8u*4u+7.68p' as='8u*4u+7.68p' pd='8u*2+11.2u' ps='8u*2+11.2u' nrd=0.2 nrs=0.2
+m6 n1 an vss vss n w=20.8u l=1.6u ad='20.8u*4u+7.68p' as='20.8u*4u+7.68p' pd='20.8u*2+11.2u' ps='20.8u*2+11.2u' nrd=0.07692 nrs=0.07692
+m7 an a vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u' nrd=0.05 nrs=0.05
+m8 bn b vdd vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u' nrd=0.05 nrs=0.05
+m9 z b an vss n w=16u l=1.6u ad='16u*4u+7.68p' as='16u*4u+7.68p' pd='16u*2+11.2u' ps='16u*2+11.2u' nrd=0.1 nrs=0.1
+m10 z an bn vdd p w=32u l=1.6u ad='32u*4u+7.68p' as='32u*4u+7.68p' pd='32u*2+11.2u' ps='32u*2+11.2u' nrd=0.05 nrs=0.05
 .ends

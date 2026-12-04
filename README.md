@@ -41,7 +41,7 @@ rerunning `make_models.py`, `make_netlists.py` or `characterize.py`.
 
 ## Model checks (`work/check/`)
 
-- 31-stage ring oscillator of `iv1v0x1` at 5 V, no wiring: 272 ps per stage with BSIM3, 295 ps with LEVEL 3; the
+- 31-stage ring oscillator of `iv1v0x1` at 5 V, no wiring: 264 ps per stage with BSIM3 (272 before the nrd/nrs fix), 295 ps with LEVEL 3; the
   report measured 428 ps on its (unknown) test structure, which about 43 fF of wiring per stage would explain. The
   transistor model is in the right range, not optimistic.
 - Inverter threshold, Wp/Wn = 2: 2.32 V with BSIM3, 2.19 V with LEVEL 3; the report: 2.31 V. The library uses BSIM3.
@@ -90,6 +90,12 @@ rerunning `make_models.py`, `make_netlists.py` or `characterize.py`.
 - Area: tracks × 368.64 µm². Wire-load models `small` / `medium` (default) / `large`: 0.1 fF/µm (T6BF metal 1/2 at
   minimum width) over a net length of 1.5 / 2.5 / 4 cell heights (57.6 µm) for fanout 1, linear in fanout:
   **an assumption**, not measured.
+- Transistors have `nrd`/`nrs` (`scripts/make_netlists.py`): the diffusion squares from the gate to the contact, 2λ
+  over the width. The models' RSH (52 / 76 Ω per square, n / p) applies to them; until 2026-12-04 the netlists had
+  none, and ngspice's BSIM3 then takes one square each, about 100 Ω in series with every transistor whatever its
+  width: a 400 µm NMOS carried 19.5 mA instead of 78 mA at Vgs = 5 V, Vds = 2.5 V. Small devices were barely
+  affected (x1 cells 2-4% faster now), the strong cells a lot (x8/x12 buffers, AND2s and NAND2s 20-28% faster into
+  their largest loads). The ring oscillator went from 272 to 264 ps per stage.
 - No power or leakage data. Rerun: `scripts/characterize.py -j 16` (about 30 min; `characterize.py CELL...` for
   some cells), then `scripts/make_liberty.py`.
 
@@ -97,8 +103,9 @@ rerunning `make_models.py`, `make_netlists.py` or `characterize.py`.
 
 `CORNER=ss scripts/characterize.py` then `CORNER=ss scripts/make_liberty.py` (results in `work-ss/`): 4.5 V, 85 °C with
 the same models (the T6BF report has no process-corner models, so only supply and temperature are slow; a derived
-corner, not a foundry one). 279 cells (also excluded: `xor2v1x05`, `xor2v1x1`, which fail at 4.5 V / 85 °C). Gates
-are 1.24-1.27× slower than typical, the flip-flop's clock-to-output 1.34×. Synthesize against it with
+corner, not a foundry one). 280 cells (also excluded: `xor2v1x05`, `xor2v1x1`, which fail at 4.5 V / 85 °C). Gates
+are 1.24-1.41× slower than typical (10th to 90th percentile of the arcs' middle table entries, median 1.31; with
+nrd/nrs, 2026-12-04), the flip-flop's clock-to-output 1.35×. Synthesize against it with
 `LIB=$PWD/lib/vsclib_abn15_ss.lib scripts/synth15.sh ...`.
 
 ## Synthesis (`scripts/synth15.sh DESIGN_SV TOP OUTDIR [PERIOD_NS] [ABC_TARGET_NS]`)
@@ -124,17 +131,22 @@ load; sinks are grouped by the name of the net each drives (the design's hierarc
 trees. Time such a netlist with propagated clocks. The design sources are the
 cleaned `design.sv` files of `../scratch-asic/` (`espresso/`, `bica-v2-8x16/`).
 
-Results (2026-11-28, 100 ns clock, ABC target 30 ns, about 4 minutes per core):
+Results (2026-12-04, library with nrd/nrs, 100 ns clock, ABC target 30 ns, about 4 minutes per core):
 
 | | Espresso | Bica v2 (8 × 16 B cache) |
 |---|---|---|
-| Cell area | 55.1 mm² | 74.4 mm² (+35%) |
-| flip-flops | 19.6 mm² (2,948) | 28.4 mm² (4,283) |
-| min period, no wire load | 49.3 ns (20.3 MHz) | 50.2 ns (19.9 MHz) |
-| small / medium / large | 53.4 / 56.6 / 61.9 ns | 55.4 / 59.5 / 65.7 ns |
-| cells | 21,575 | 28,465 |
-| transistors | 178,649 | 243,291 (+36%) |
-| in flip-flops | 70,752 (40%; 24 per flip-flop) | 102,792 (42%) |
+| Cell area | 56.1 mm² | 75.5 mm² (+34%) |
+| flip-flops | 19.6 mm² (2,947) | 28.4 mm² (4,282) |
+| min period, no wire load | 45.7 ns (21.9 MHz) | 47.8 ns (20.9 MHz) |
+| small / medium / large | 49.9 / 52.6 / 56.8 ns | 52.0 / 54.8 / 59.1 ns |
+| cells | 22,386 | 29,327 |
+| transistors | 179,710 | 243,519 (+36%) |
+| in flip-flops | 70,728 (39%; 24 per flip-flop) | 102,768 (42%) |
+
+With the library before the nrd/nrs fix (2026-11-28; the same flow reproduces it exactly): Espresso 55.1 mm²,
+178,649 transistors, 49.3 / 53.4 / 56.6 / 61.9 ns; Bica v2 74.4 mm², 243,291 transistors, 50.2 / 55.4 / 59.5 /
+65.7 ns. The fix makes the netlists 7-9% faster and 1.5-2% larger: ABC has no delay target in this flow (see above),
+so with stronger cells cheaper per ns it upsizes more (Espresso: fewer x05 gates, more x1-x4).
 
 Transistor counts are each cell's netlist count (`cells/cells.txt`) times its instances in `area.txt`: standard-cell
 counts, so storage is all 24-transistor flip-flops (register file, instruction queue, Bica's line data) and resets

@@ -3,13 +3,13 @@
 .subckt xor2v0x3 a b vdd vss z
 *SPICE circuit <xor2v0x3> from XCircuit v3.4 rev 26
 
-m1 z bn an vdd p w=43.2u l=1.6u ad='43.2u*4u+7.68p' as='43.2u*4u+7.68p' pd='43.2u*2+11.2u' ps='43.2u*2+11.2u'
-m2 bn b vss vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
-m3 an a vss vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
-m4 z an n1 vss n w=30.4u l=1.6u ad='30.4u*4u+7.68p' as='30.4u*4u+7.68p' pd='30.4u*2+11.2u' ps='30.4u*2+11.2u'
-m5 n1 bn vss vss n w=30.4u l=1.6u ad='30.4u*4u+7.68p' as='30.4u*4u+7.68p' pd='30.4u*2+11.2u' ps='30.4u*2+11.2u'
-m6 an a vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u'
-m7 bn b vdd vdd p w=67.2u l=1.6u ad='67.2u*4u+7.68p' as='67.2u*4u+7.68p' pd='67.2u*2+11.2u' ps='67.2u*2+11.2u'
-m8 z b an vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u'
-m9 z an bn vdd p w=67.2u l=1.6u ad='67.2u*4u+7.68p' as='67.2u*4u+7.68p' pd='67.2u*2+11.2u' ps='67.2u*2+11.2u'
+m1 z bn an vdd p w=43.2u l=1.6u ad='43.2u*4u+7.68p' as='43.2u*4u+7.68p' pd='43.2u*2+11.2u' ps='43.2u*2+11.2u' nrd=0.03704 nrs=0.03704
+m2 bn b vss vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u' nrd=0.07143 nrs=0.07143
+m3 an a vss vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u' nrd=0.07143 nrs=0.07143
+m4 z an n1 vss n w=30.4u l=1.6u ad='30.4u*4u+7.68p' as='30.4u*4u+7.68p' pd='30.4u*2+11.2u' ps='30.4u*2+11.2u' nrd=0.05263 nrs=0.05263
+m5 n1 bn vss vss n w=30.4u l=1.6u ad='30.4u*4u+7.68p' as='30.4u*4u+7.68p' pd='30.4u*2+11.2u' ps='30.4u*2+11.2u' nrd=0.05263 nrs=0.05263
+m6 an a vdd vdd p w=44.8u l=1.6u ad='44.8u*4u+7.68p' as='44.8u*4u+7.68p' pd='44.8u*2+11.2u' ps='44.8u*2+11.2u' nrd=0.03571 nrs=0.03571
+m7 bn b vdd vdd p w=67.2u l=1.6u ad='67.2u*4u+7.68p' as='67.2u*4u+7.68p' pd='67.2u*2+11.2u' ps='67.2u*2+11.2u' nrd=0.02381 nrs=0.02381
+m8 z b an vss n w=22.4u l=1.6u ad='22.4u*4u+7.68p' as='22.4u*4u+7.68p' pd='22.4u*2+11.2u' ps='22.4u*2+11.2u' nrd=0.07143 nrs=0.07143
+m9 z an bn vdd p w=67.2u l=1.6u ad='67.2u*4u+7.68p' as='67.2u*4u+7.68p' pd='67.2u*2+11.2u' ps='67.2u*2+11.2u' nrd=0.02381 nrs=0.02381
 .ends

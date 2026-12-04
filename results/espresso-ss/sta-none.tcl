@@ -2,8 +2,10 @@ read_liberty /home/tantos/brew_related/pdk_15/lib/vsclib_abn15_ss.lib
 read_verilog netlist.v
 link_design BrewV1Top
 
-create_clock -name clk -period 125 [get_ports clk]
+create_clock -name clk -period 100 [get_ports clk]
+
 puts "=== wire load: none"
 report_checks -path_delay max -group_path_count 1 -fields {fanout cap slew} -digits 2
 report_wns
+report_tns
 report_clock_min_period

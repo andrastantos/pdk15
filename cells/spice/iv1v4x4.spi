@@ -3,6 +3,6 @@
 .subckt iv1v4x4 a vdd vss z 
 *SPICE circuit <iv1v4x4> from XCircuit v3.20
 
-m1 z a vss vss n w=13.6u l=1.6u ad='13.6u*4u+7.68p' as='13.6u*4u+7.68p' pd='13.6u*2+11.2u' ps='13.6u*2+11.2u'
-m2 z a vdd vdd p w=54.4u l=1.6u ad='54.4u*4u+7.68p' as='54.4u*4u+7.68p' pd='54.4u*2+11.2u' ps='54.4u*2+11.2u'
+m1 z a vss vss n w=13.6u l=1.6u ad='13.6u*4u+7.68p' as='13.6u*4u+7.68p' pd='13.6u*2+11.2u' ps='13.6u*2+11.2u' nrd=0.1176 nrs=0.1176
+m2 z a vdd vdd p w=54.4u l=1.6u ad='54.4u*4u+7.68p' as='54.4u*4u+7.68p' pd='54.4u*2+11.2u' ps='54.4u*2+11.2u' nrd=0.02941 nrs=0.02941
 .ends
