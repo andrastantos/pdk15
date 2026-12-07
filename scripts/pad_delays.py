@@ -18,7 +18,7 @@ Loads (pF), for 256-kbit DRAMs with KM41256-class input capacitance (address and
 data out 7 pF; 4-bit parts 7 pF per common I/O):
   worst: two banks of 16 x 1-bit chips: CAS of a byte lane 16 chips, RAS 16, address 32, a data bit 2 x (in + out)
   light: two banks of 4 x 4-bit chips: CAS of a byte lane 4 chips, RAS 4, address 8, a data bit 2
-plus 10-20 pF of trace each.
+plus 10-20 pF of trace each; n_nren (the board's row latch, the address decoder, a trace) 25 pF in both.
 
 Prints the edges per signal group and, per corner, a line `<corner> IO_PARAMS='set ristretto_... ...'` with the
 earliest and latest delays in the form scripts/ristretto_io.sdc takes them."""
@@ -27,8 +27,8 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(ROOT, "models/t6bf_bsim3.lib")
 CORNERS = {"tt": (5.0, 27.0), "ss": (4.5, 85.0)}
 LOADS = {
-    "worst": {"cas": 16 * 8 + 15, "ras": 16 * 8 + 15, "addr": 32 * 5 + 20, "dout": 2 * (5 + 7) + 10},
-    "light": {"cas": 4 * 8 + 10, "ras": 4 * 8 + 10, "addr": 8 * 5 + 15, "dout": 2 * 7 + 10},
+    "worst": {"cas": 16 * 8 + 15, "ras": 16 * 8 + 15, "addr": 32 * 5 + 20, "dout": 2 * (5 + 7) + 10, "nren": 25},
+    "light": {"cas": 4 * 8 + 10, "ras": 4 * 8 + 10, "addr": 8 * 5 + 15, "dout": 2 * 7 + 10, "nren": 25},
 }
 LPKG, LBRD = 8, 10          # nH
 VIL, VIH = 0.8, 2.4
@@ -101,7 +101,8 @@ def main():
         tin = in_pad(corner, loads["dout"])
         print("# %s data in: %.2f ns" % (corner, tin))
         prm = {"cas_fall_min": m["cas"][2], "cas_fall_max": m["cas"][3], "cas_rise_min": m["cas"][0],
-               "ras_fall_max": m["ras"][3],
+               "ras_fall_min": m["ras"][2], "ras_fall_max": m["ras"][3],
+               "nren_fall_min": m["nren"][2], "nren_fall_max": m["nren"][3],
                "addr_min": min(m["addr"][0], m["addr"][2]), "addr_max": max(m["addr"][1], m["addr"][3]),
                "dout_min": min(m["dout"][0], m["dout"][2]), "dout_max": max(m["dout"][1], m["dout"][3]),
                "pad_in": tin}
