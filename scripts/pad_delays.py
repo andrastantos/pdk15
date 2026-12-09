@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """pad_delays.py [--fn UM] [--config worst|light] [--corner tt|ss]: estimated pad and board delays of a DRAM interface
-(ngspice, the T6BF BSIM3 models), for designs timed at their core pins, e.g. Ristretto's scripts/io_timing.sh.
+(ngspice, the T6BF BSIM3 models), for designs timed at their core pins, e.g. the Espresso core's scripts/io_timing.sh (anachron rtl/espresso).
 
 The library has no pad cells, so this simulates plausible ones:
 - output pad: the core's signal (1 ns edge) into four tapered inverters (taper 5, final stage n FN / p 2*FN um,
@@ -20,8 +20,8 @@ data out 7 pF; 4-bit parts 7 pF per common I/O):
   light: two banks of 4 x 4-bit chips: CAS of a byte lane 4 chips, RAS 4, address 8, a data bit 2
 plus 10-20 pF of trace each; n_nren (the board's row latch, the address decoder, a trace) 25 pF in both.
 
-Prints the edges per signal group and, per corner, a line `<corner> IO_PARAMS='set ristretto_... ...'` with the
-earliest and latest delays in the form scripts/ristretto_io.sdc takes them."""
+Prints the edges per signal group and, per corner, a line `<corner> IO_PARAMS='set espresso_... ...'` with the
+earliest and latest delays in the form scripts/espresso_io.sdc takes them."""
 import argparse, os, re, subprocess, tempfile
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MODEL = os.path.join(ROOT, "models/t6bf_bsim3.lib")
@@ -106,7 +106,7 @@ def main():
                "addr_min": min(m["addr"][0], m["addr"][2]), "addr_max": max(m["addr"][1], m["addr"][3]),
                "dout_min": min(m["dout"][0], m["dout"][2]), "dout_max": max(m["dout"][1], m["dout"][3]),
                "pad_in": tin}
-        print("%s IO_PARAMS='%s'" % (corner, "; ".join("set ristretto_%s %.2f" % kv for kv in prm.items())))
+        print("%s IO_PARAMS='%s'" % (corner, "; ".join("set espresso_%s %.2f" % kv for kv in prm.items())))
 
 if __name__ == "__main__":
     main()

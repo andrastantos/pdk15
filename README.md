@@ -79,8 +79,9 @@ rerunning `make_models.py`, `make_netlists.py` or `characterize.py`.
   disable 0-1.6 ns. Inputs `a` 32.7 fF, `e` 8.5 fF (measured with `a` = 1, so its channel forms), `en` 22.0 fF. A
   15-driver bus (one enabled, 86 fF of wire, an `iv1v0x1` receiver), data to receiver output 3.8 / 3.5 ns typical,
   5.1 / 4.9 ns slow; select to receiver output 3.7 ns typical, 4.2 ns slow. Yosys (slang) accepts several cells
-  driving one net (a "multiple conflicting drivers" warning) and OpenSTA times through both arc kinds. Used by
-  Ristretto's register file and fetch window (anachron `rtl/ristretto/rtl/cells.py`, `TriBus`).
+  driving one net (a "multiple conflicting drivers" warning) and OpenSTA times through both arc kinds. Tried on
+  Ristretto's register file and fetch window and reverted (Ristretto is the core named Espresso since 2026-12-09; the
+  code is anachron `rtl/espresso/doc/experiments/tristate-muxes.diff.txt`, `TriBus`).
 - 5 V, 27 °C; delays 50%–50%; transitions 10%–90% (declared in the file); 7 input transitions
   (0.1–10 ns) × 7 loads (5 fF–0.8 pF times the drive strength from the cell name). Non-unate arcs: both
   sensitizations, the slower kept; duplicate conditional arcs merged (worst case).
@@ -120,7 +121,7 @@ ideal-clock runs don't), and for designs with latches `latch-enables.txt` from `
 (every latch enable traced back gate by gate must be held closed by the clock in one phase, each gate having an input
 pinned by the clock at its controlling value; it rejects an XOR-gated and an ungated enable in a negative test; its
 third argument names the clock net, or several comma-separated for a design with gated clocks, run that way by
-Ristretto's own `synth15.sh`). `CTS=1` adds clock trees after synthesis (`scripts/clock_tree.py`, since 2026-12-04;
+the Espresso core's own `synth15.sh`, anachron `rtl/espresso/scripts`). `CTS=1` adds clock trees after synthesis (`scripts/clock_tree.py`, since 2026-12-04;
 Yosys builds none, and a gate driving hundreds of clock pins has tens of ns of delay into them): every net driving
 more than `CTS_FANOUT` (default 16) clock pins (flip-flop clocks, latch enables, from the Liberty file) and the nets
 named in `CTS_NETS` (a net, or `INSTANCE/PIN`: a clock that drives only gates) get a balanced buffer tree, at most
@@ -165,7 +166,7 @@ package, 10 nH of board trace) into the DRAM inputs' load, and an input pad (ESD
 DRAM pin crossing its TTL thresholds (0.8 / 2.4 V), earliest and latest, per signal group (CAS, RAS, address, write
 data, `n_nren` for the board's row latch); it flags ringing (a second threshold crossing). Loads for two banks of
 16 × 1-bit or of 4 × 4-bit 256-kbit DRAMs; `n_nren` 25 pF in both. Output: per corner a
-line of Tcl assignments for Ristretto's `scripts/ristretto_io.sdc` (`scripts/dram_margins.sh` there runs both).
+line of Tcl assignments for the Espresso core's `scripts/espresso_io.sdc` (`scripts/dram_margins.sh` there runs both).
 Worst configuration, 400 µm, slow corner: CAS (143 pF) falling 8.7-13.8 ns, address (180 pF) 6.5-16.5 ns, write data
 (34 pF) 4.0-6.0 ns, input 1.4 ns; a 100 µm driver doesn't reach 2.4 V on the address within half a cycle.
 

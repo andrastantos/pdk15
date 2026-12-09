@@ -21,7 +21,7 @@ for line in open(os.path.join(K, "cells", "cells.txt")):
         trans[f[0]] = int(f[2])
 
 mods = {k.lstrip("\\"): v.get("num_cells_by_type", {}) for k, v in js["modules"].items()}
-top = js["design"].get("top") or [m for m in mods if not m.startswith("ristretto_")][0]
+top = js["design"].get("top") or [m for m in mods if not m.startswith(("espresso_", "ristretto_"))][0]
 top = top.lstrip("\\")
 
 def kind(c):
@@ -63,7 +63,7 @@ def walk(m, depth, label, count=1):
     if subs:
         rows.append((depth + 1, "(own logic)", 1, totals(m, True)))
         for c, n in sorted(subs, key=lambda x: -totals(x[0])["area"] * x[1]):
-            walk(c, depth + 1, c.replace("ristretto_", ""), n)
+            walk(c, depth + 1, c.replace("espresso_", "").replace("ristretto_", ""), n)
 
 walk(top, 0, top)
 hdr = "%-30s %9s %6s %7s %6s %6s %8s   %s" % ("module", "mm²", "share", "cells", "ff", "latch", "transist", "storage / buf+inv / logic (mm²)")
